@@ -363,6 +363,9 @@ récentes reposent sur des GPU.
 <figcaption>Évolution de la part des systèmes accélérés par des GPUs comparé aux systèmes purement CPU.</figcaption>
 </figure>
 
+:material-chart-line: Pour explorer l'historique du TOP500 de façon
+interactive : [l'infographie TOP500 de la Maison de la Simulation](https://www.mdls.fr/top500-infographic/).
+
 ## 2020 : l'émergence de l'IA
 
 L'**apprentissage profond** (*deep learning*) repose sur des réseaux de
