@@ -228,25 +228,6 @@ environ `0.4 s` sur tous les rangs.
     **mesurer**, mais on évite d'en laisser dans les parties du code dont
     on veut la meilleure performance.
 
-### Rassembler les temps sur un rang
-
-Pour analyser les temps, on les rassemble en général sur le rang 0, avec
-les communications point à point vues dans cette partie :
-
-```python
-if rank == 0:
-    times = [elapsed]
-    for source in range(1, comm.Get_size()):
-        times.append(comm.recv(source=source))
-    print(f"Min : {min(times):.3f} s, max : {max(times):.3f} s")
-else:
-    comm.send(elapsed, dest=0)
-```
-
-Dans la partie sur les [réductions](reductions.md), nous
-verrons comment obtenir directement le minimum, le maximum ou la moyenne
-en une seule instruction, avec `reduce`.
-
 !!! example "Exercice 4 — Communication en anneau"
 
     Tester `sendrecv` au travers d'un anneau de communication.
