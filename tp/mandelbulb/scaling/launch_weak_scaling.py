@@ -30,13 +30,14 @@ for config in ranks_per_dir:
     script += "#SBATCH --ntasks={}                # Nombre d'unite de calcul ou de processus MPI \n".format(cores)
     script += "#SBATCH --nodes={}                # Nombre d'unite de calcul ou de processus MPI \n".format(nodes)
     script += "#SBATCH --time=00:10:00           # Temps souhaite pour la reservation \n"
-    script += "#SBATCH --partition=cpu_short     # Partition des jobs rapides \n"
+    script += "#SBATCH --partition=<partition>   # Partition des jobs courts : à adapter à votre calculateur \n"
     script += "#SBATCH --exclusive\n"
     script += "set -x \n"
     script += "cd ${SLURM_SUBMIT_DIR} \n"
 
     script += "ulimit -a \n"
-    script += "source /gpfs/workdir/labotm/Installations/miniforges3/m2dfe_env.sh \n"
+    script += "# Chargement de l'environnement Python du cours (NumPy, mpi4py) : \n"
+    script += "# à adapter à votre calculateur, par exemple : module load python openmpi \n"
     script += "conda activate m2dfe \n"
 
     script += "mpirun -np {} python3 ../../mandelbulb.py --domain_size {} {} {} --ranks_per_dir {} {} {} \n".format(cores,cells[0], cells[1], cells[2], config[0], config[1], config[2])

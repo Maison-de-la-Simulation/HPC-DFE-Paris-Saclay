@@ -1,13 +1,9 @@
 # Exercice : Etude de passage à l'échelle
 
-Pour cet exerice, nous allons étudier le passage à l'échelle d'un code parallèle en utilisant le supercalculateur Ruche de l'Université Paris-Saclay. Nous réutilisons le code qui effectue une intégration numérique par la méthode des rectangles.
+Pour cet exerice, nous allons étudier le passage à l'échelle d'un code parallèle en utilisant un super-calculateur géré par Slurm. Nous réutilisons le code qui effectue une intégration numérique par la méthode des rectangles.
 
 > [!WARNING]  
-> n'oubliez pas de charger Miniforges avant de commencer cet exercice.
-
-```bash
-source /gpfs/workdir/labotm/Installations/miniforges3/m2dfe_env.sh
-```
+> N'oubliez pas de charger l'environnement Python du cours (NumPy, mpi4py) avant de commencer cet exercice, avec les modules ou l'environnement conda de votre calculateur. Adaptez aussi la partition et le chargement de l'environnement dans les scripts `weak.slurm` et `strong.slurm`.
 
 ## Consignes
 

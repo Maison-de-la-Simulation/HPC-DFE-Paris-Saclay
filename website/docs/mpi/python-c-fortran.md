@@ -118,14 +118,23 @@ elif rank == 1:
 
 ### Avec une majuscule : des tableaux en mémoire
 
-C'est l'interface d'origine de MPI, celle du C et du Fortran. MPI lit
+C'est l'interface d'origine de MPI, celle du C et du Fortran, et les
+fonctions à majuscule en sont une traduction **presque directe**. MPI lit
 **directement la mémoire** du tableau envoyé et écrit **directement** dans
 celle du tableau de réception.
 
+Comme en C, le message reçu n'est donc **pas la valeur de retour** de la
+fonction : on passe le **tableau de réception en argument**, et la fonction
+écrit dedans. C'est exactement le rôle du premier argument `buf` de
+`MPI_Recv(buf, count, datatype, source, tag, comm, status)` en C. Il en va
+de même pour les collectives : `comm.Reduce(sendbuf, recvbuf, ...)`
+correspond à `MPI_Reduce(sendbuf, recvbuf, ...)`, avec un tableau d'envoi
+et un tableau de réception.
+
 - Il n'y a **aucune conversion** : la vitesse est proche de celle du C.
 - Il faut **préparer soi-même le tableau de réception**, avec la bonne
-  taille et le bon type. La fonction ne renvoie rien : elle **remplit** ce
-  tableau.
+  taille et le bon type, avant l'appel. La fonction ne renvoie rien : elle
+  **remplit** ce tableau.
 - Cela ne fonctionne qu'avec des données **contiguës en mémoire**, en
   pratique des tableaux NumPy.
 - Certaines fonctions n'existent que sous cette forme, comme les variantes

@@ -2,13 +2,6 @@
 
 Cet exercice met en pratique non plus la communication d'un simple entier mais celle d'un tableau de type Numpy.
 
-> [!WARNING]  
-> n'oubliez pas de charger Miniforges avant de commencer cet exercice.
-
-```bash
-source /gpfs/workdir/labotm/Installations/miniforges3/m2dfe_env.sh
-```
-
 ## Consignes
 
 1. Complétez la première communication bloquante pour l'échange d'un tableau d'entier
@@ -23,7 +16,7 @@ mpirun -np 4 ./executable
 
 ## Rappel
 
-Vous pouvez utiliser l'exemple de script SLURM suivant pour exécuter votre code sur un noeud de Ruche :
+Vous pouvez utiliser l'exemple de script SLURM suivant pour exécuter votre code sur un noeud de calcul :
 
 ```bash
 #!/bin/bash
@@ -32,9 +25,10 @@ Vous pouvez utiliser l'exemple de script SLURM suivant pour exécuter votre code
 #SBATCH --error=error            # fichier qui réceptionne la sortie standard
 #SBATCH --ntasks=1                # Nombre d'unité de calcul ou de processus MPI
 #SBATCH --time=00:10:00           # Temps souhaité pour la réservation
-#SBATCH --partition=cpu_short     # Partition des jobs rapides
+#SBATCH --partition=<partition>   # Partition des jobs courts : à adapter à votre calculateur
 
-source /gpfs/workdir/labotm/Installations/miniforges3/m2dfe_env.sh
+# Chargement de l'environnement Python du cours (NumPy, mpi4py) :
+# à adapter à votre calculateur, par exemple : module load python openmpi
 
 mpirun -np 1 python3 main.py
 ```

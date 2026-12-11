@@ -44,17 +44,13 @@ tab[:] = rank
 # On ramène maintenant sur le rang 0 tous les tableaux locaux dans un tableau global
 # en suivant l'ordre des rangs
 
-# Taille du tableau global
-global_size = size * number_of_ranks
+# On récupère les tableaux locaux sur le rang 0 : gather renvoie sur le rang 0
+# la liste des tableaux de chaque rang, dans l'ordre des rangs (None sur les autres rangs)
+local_tabs = comm.gather(tab, root=0)
 
-# Allocation d'un tableau global sur le rang 0
+# On concatène la liste en un seul tableau global sur le rang 0
 if rank == 0:
-    global_tab = np.zeros(global_size, dtype=np.float64)
-else:
-    global_tab = None
-
-# On récupère les tableaux locaux sur le rang 0
-comm.Gather(tab, global_tab, root=0)
+    global_tab = np.concatenate(local_tabs)
 
 # On affiche le tableau global sur le rang 0
 if rank == 0:

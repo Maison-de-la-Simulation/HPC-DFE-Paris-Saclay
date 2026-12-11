@@ -74,9 +74,9 @@ Afin de pouvoir mettre à jour les sorties de fichiers sur disque et visualiser 
 Bien que moins efficace cette méthode reste pédagogique et surtout, ce cours n'aborde pas la méthode 3.
 De plus nous ne la faisons qu'une fois à la fin des calculs et non à chaque itération.
 
-a) Déclarer pour les grandeurs `domaine`, les `iteration` et la `distance`, 3 tableaux destinés à recueillir chaque sous-domaine dans le rang 0.
+a) Utilisez la fonction `gather` pour rassembler sur le rang 0 les sous-domaines de chaque rang pour les grandeurs `domaine`, `iteration` et `distance`. Sur le rang 0, `gather` renvoie la liste des sous-domaines, dans l'ordre des rangs.
 
-b) Utilisez la fonction `Gatherv` afin de reconstituer le domain global
+b) Vérifiez sur le rang 0 que vous avez bien récupéré autant de sous-domaines que de rangs, chacun de la taille du domaine local.
 
 c) Déclarer des tableaux pour chaque grandeur représentant le domaine global. Reconstituer ce domaine à partir des sous-domaines récupérés sur le rang 0. Le schéma ci-dessous pourra vous aider à comprendre le processus.
 

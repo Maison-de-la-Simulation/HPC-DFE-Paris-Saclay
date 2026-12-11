@@ -2,7 +2,7 @@
 
 Dans cette dernière partie, nous allons maintenant étudier la performance du code parallèle.
 Pour cela nous allons regarder les deux types de passage à l'échelle que sont le *weak* ou *strong scaling*.
-Dans chaque cas, vous ferez votre propre étude en utilisant le super-calculateur Ruche.
+Dans chaque cas, vous ferez votre propre étude en utilisant le super-calculateur.
 
 ### 1. Etude de passage à l'échelle faible ou *weak scaling*
 
@@ -17,7 +17,7 @@ On utilisera les paramètres suivants :
 - bailout : 2.0
 - power : 8
 
-a) Réaliser l'étude grâce à votre code parallélisé en utilisant 1, 2, 4, 8, 16, 32 coeurs. Rappelons qu'un noeud CPU de Ruche se compose de 2 sockets de 20 coeurs chacun.
+a) Réaliser l'étude grâce à votre code parallélisé en utilisant 1, 2, 4, 8, 16, 32 coeurs. Adaptez le nombre maximal de coeurs à la taille d'un noeud de votre calculateur (voir la partie II).
 
 **Conseil**: réserver tout le noeud pour votre calcul en utilisant la commande `srun` avec l'option `--ntasks` et `--nodes` même si vous n'utilisez pas tous les coeurs. Vous pouvez aussi spécifier l'option `#SBATCH --exclusive` dans votre script pour être sûr d'avoir tout le noeud pour vous.
 

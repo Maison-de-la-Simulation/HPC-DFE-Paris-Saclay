@@ -17,7 +17,7 @@ Script SLURM
     (lignes `#SBATCH`) indique à SLURM les conditions d'exécution :
     nombre de processus, durée, partition…
 
-:material-book-open-variant: [Gestion des jobs SLURM sur Ruche](https://mesocentre.pages.centralesupelec.fr/user_doc/ruche/06_slurm_jobs_management/)
+:material-book-open-variant: [Guide de démarrage SLURM](https://slurm.schedmd.com/quickstart.html)
 
 ## Exemple de script SLURM
 
@@ -29,7 +29,7 @@ Script SLURM
 #SBATCH --ntasks=1                # Nombre d'unités de calcul ou de processus MPI
 #SBATCH --nodes=1                 # Nombre de nœuds à exploiter
 #SBATCH --time=00:05:00           # Durée souhaitée pour la réservation
-#SBATCH --partition=cpu_short     # Partition des jobs rapides
+#SBATCH --partition=<partition>   # Partition des jobs courts : à adapter à votre calculateur
 
 # S'assure que l'exécution a lieu dans le dossier de soumission du job
 cd $SLURM_SUBMIT_DIR
@@ -46,8 +46,9 @@ sleep 10
 Il existe un grand nombre d'autres options SLURM pouvant être passées en
 en-tête. Pour aller plus loin :
 
-- [Gestion des jobs sur Ruche](https://mesocentre.pages.centralesupelec.fr/user_doc/ruche/06_slurm_jobs_management/)
-- [Exemples de scripts SLURM sur Ruche](https://mesocentre.pages.centralesupelec.fr/user_doc/ruche/08_slurm_examples/)
+- [Documentation de la commande `sbatch`](https://slurm.schedmd.com/sbatch.html)
+- la documentation utilisateur de votre calculateur, qui donne en général
+  des exemples de scripts adaptés à ses partitions
 - [Résumé des commandes SLURM (PDF)](https://slurm.schedmd.com/pdfs/summary.pdf)
 
 ## Les commandes SLURM
@@ -73,7 +74,7 @@ décide quand les lancer. Le numéro de job (*job id*) affiché par `squeue`
 sert à annuler un job avec `scancel`.
 
 D'autres commandes SLURM existent ; nous ne les utiliserons pas dans ce
-cours, mais vous les trouverez dans la documentation de Ruche ou dans
+cours, mais vous les trouverez dans la documentation de votre calculateur ou dans
 celle de SLURM.
 
 ## Exercice 2 — Lancement d'un premier job
@@ -83,11 +84,11 @@ celle de SLURM.
     Cet exercice a pour but de vous apprendre à écrire vos premiers
     scripts SLURM et à les exécuter.
 
-    :material-file-document: [Énoncé de l'exercice](https://github.com/Maison-de-la-Simulation/HPC-DFE-Paris-Saclay/blob/master/exercices/ruche/2_slurm.md)
+    :material-file-document: [Énoncé de l'exercice](https://github.com/Maison-de-la-Simulation/HPC-DFE-Paris-Saclay/blob/master/exercices/super-calculateur/2_slurm.md)
 
-    Vous pouvez aussi l'ouvrir directement sur Ruche, ou dans votre
+    Vous pouvez aussi l'ouvrir directement sur le super-calculateur, ou dans votre
     éditeur :
 
     ```bash
-    vim exercices/ruche/2_slurm.md
+    vim exercices/super-calculateur/2_slurm.md
     ```

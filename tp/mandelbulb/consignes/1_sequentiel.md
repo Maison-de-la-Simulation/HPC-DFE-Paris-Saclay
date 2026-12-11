@@ -1,7 +1,7 @@
 # I. Découverte du code séquentiel
 
 Cette première partie a pour but de vous familiariser avec le code séquentiel fourni.
-Vous pouvez le faire tourner sur Ruche en n'utilisant qu'un seul coeur ou sur votre ordinateur personnel.
+Vous pouvez le faire tourner sur le super-calculateur en n'utilisant qu'un seul coeur ou sur votre ordinateur personnel.
 
 **Question 1.1 - première exécution :** Ouvrez le fichier `mandelbulb.py` et prenez le temps de le comprendre. Une fois que vous avez une bonne vision du fonctionnement du code séquentiel, compilez et exécutez-le avec les paramètres par défaut.
 
@@ -12,7 +12,7 @@ Paraview est un logiciel de visualisation et d'analyse de données 3D. Il est tr
 Pour ramener un fichier VTK sur votre machine personnelle, vous pouvez utiliser la commande `scp` :
 
 ```bash
-scp <login>@@ruche.mesocentre.universite-paris-saclay.fr:<chemin vers fichier VTK sur ruche> <chemin où le mettre sur votre machine>
+scp <login>@<adresse-du-calculateur>:<chemin vers fichier VTK sur le calculateur> <chemin où le mettre sur votre machine>
 ```
 
 - a) Si vous utilisez votre ordinateur personnel, téléchargez et installez Paraview. Puis ouvrez le logiciel. Vous obtenez une interface proche de celle-ci :

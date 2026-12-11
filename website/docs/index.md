@@ -45,7 +45,7 @@ par échange de messages avec MPI.
     ---
 
     Architecture, connexion, environnement et soumission de jobs avec
-    SLURM sur le super-calculateur Ruche.
+    SLURM sur un super-calculateur.
 
     [:octicons-arrow-right-24: Lire le chapitre](super-calculateur/index.md)
 

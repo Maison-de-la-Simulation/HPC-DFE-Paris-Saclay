@@ -362,30 +362,13 @@ if cart_comm.rank == 0:
 # ____________________________________________________________________
 
 # Gather the local domains in a rank 0
+# gather returns on rank 0 the list of the local arrays ordered by rank
+# (None on the other ranks): local_domains_in_rank_0[irank] is the local
+# domain of rank irank
 
-if cart_comm.rank == 0:
-
-    local_domains_in_rank_0 = np.zeros([number_of_ranks, local_domain_size[0], local_domain_size[1], local_domain_size[2]])
-    local_iterations_in_rank_0 = np.zeros([number_of_ranks, local_domain_size[0], local_domain_size[1], local_domain_size[2]], dtype=int)
-    local_distance_in_rank_0 = np.zeros([number_of_ranks, local_domain_size[0], local_domain_size[1], local_domain_size[2]])
-
-else:
-
-    local_domains_in_rank_0 = None
-    local_iterations_in_rank_0 = None
-    local_distance_in_rank_0 = None
-
-# sendcounts = local_domain_size[0]*local_domain_size[1]*local_domain_size[2]
-
-# displacements = rank*local_domain_size[0]*local_domain_size[1]*local_domain_size[2]
-
-sendcounts = [local_domain_size[0]*local_domain_size[1]*local_domain_size[2] for i in range(number_of_ranks)]
-
-displacements = [i*local_domain_size[0]*local_domain_size[1]*local_domain_size[2] for i in range(number_of_ranks)]
-
-cart_comm.Gatherv(domain_array, [local_domains_in_rank_0, sendcounts, displacements, MPI.DOUBLE], root=0)
-cart_comm.Gatherv(iteration_array, [local_iterations_in_rank_0, sendcounts, displacements, MPI.DOUBLE], root=0)
-cart_comm.Gatherv(distance_array, [local_distance_in_rank_0, sendcounts, displacements, MPI.DOUBLE], root=0)
+local_domains_in_rank_0 = cart_comm.gather(domain_array, root=0)
+local_iterations_in_rank_0 = cart_comm.gather(iteration_array, root=0)
+local_distance_in_rank_0 = cart_comm.gather(distance_array, root=0)
 
 # Reconstruction of the global domain array
 # Each rank has a local domain array representing a local matrix block of size local_domain_size
@@ -419,11 +402,11 @@ if cart_comm.rank == 0:
             for iy in range(local_domain_size[1]):
                 for iz in range(local_domain_size[2]):
 
-                    global_domain[ix_start+ix, iy_start+iy, iz_start+iz] = local_domains_in_rank_0[irank, ix, iy, iz]
-                    global_iteration[ix_start+ix, iy_start+iy, iz_start+iz] = local_iterations_in_rank_0[irank, ix, iy, iz]
-                    global_distance[ix_start+ix, iy_start+iy, iz_start+iz] = local_distance_in_rank_0[irank, ix, iy, iz]
+                    global_domain[ix_start+ix, iy_start+iy, iz_start+iz] = local_domains_in_rank_0[irank][ix, iy, iz]
+                    global_iteration[ix_start+ix, iy_start+iy, iz_start+iz] = local_iterations_in_rank_0[irank][ix, iy, iz]
+                    global_distance[ix_start+ix, iy_start+iy, iz_start+iz] = local_distance_in_rank_0[irank][ix, iy, iz]
 
-        # global_domain[ix_start:ix_end, iy_start:iy_end, iz_start:iz_end] = local_domains_in_rank_0[rank, :, :, :]
+        # global_domain[ix_start:ix_end, iy_start:iy_end, iz_start:iz_end] = local_domains_in_rank_0[irank]
 
 if cart_comm.rank == 0:
 

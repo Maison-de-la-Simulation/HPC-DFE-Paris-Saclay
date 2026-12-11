@@ -5,7 +5,7 @@
 #SBATCH --ntasks=1                # Nombre d'unité de calcul ou de processus MPI
 #SBATCH --nodes=1                 # Nombre de noeuds à exploiter
 #SBATCH --time=00:10:00           # Temps souhaité pour la réservation
-#SBATCH --partition=cpu_short     # Partition des jobs rapides
+#SBATCH --partition=<partition>   # Partition des jobs courts : à adapter à votre calculateur
 
 # on charge les modules en un coup
 source ~/env_dfe_hpc.sh

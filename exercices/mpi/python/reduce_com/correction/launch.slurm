@@ -6,11 +6,12 @@
 ##SBATCH --nodes=1
 ##SBATCH --exclusive
 #SBATCH --time=00:10:00           # Temps souhaité pour la réservation
-#SBATCH --partition=cpu_short     # Partition des jobs rapides
+#SBATCH --partition=<partition>   # Partition des jobs courts : à adapter à votre calculateur
 
 set -x
 
-source /gpfs/workdir/labotm/Installations/miniforges3/m2dfe_env.sh
+# Chargement de l'environnement Python du cours (NumPy, mpi4py) :
+# à adapter à votre calculateur, par exemple : module load python openmpi
 mpirun -np 10 python3 main.py
 
 

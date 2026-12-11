@@ -335,18 +335,20 @@ if cart_comm.rank == 0:
 # ____________________________________________________________________
 
 # Gather the local domains in a global domain
+# gather returns on rank 0 the list of the local arrays ordered by rank
+# (None on the other ranks)
 
-global_domain_array = np.zeros(domain_size)
-global_iteration_array = np.zeros(domain_size)
-global_distance_array = np.zeros(domain_size)
+local_domain_arrays = cart_comm.gather(domain_array, root=0)
+local_iteration_arrays = cart_comm.gather(iteration_array, root=0)
+local_distance_arrays = cart_comm.gather(distance_array, root=0)
 
-sendcounts = [local_domain_size[0]*domain_size[1]*domain_size[2] for i in range(number_of_ranks)]
+# The domain is decomposed along x only: the local arrays are put
+# end to end along x, in the rank order
 
-displacements = [i*local_domain_size[0]*domain_size[1]*domain_size[2] for i in range(number_of_ranks)]
-
-cart_comm.Gatherv(domain_array, [global_domain_array, sendcounts, displacements, MPI.DOUBLE], root=0)
-cart_comm.Gatherv(iteration_array, [global_iteration_array, sendcounts, displacements, MPI.DOUBLE], root=0)
-cart_comm.Gatherv(distance_array, [global_distance_array, sendcounts, displacements, MPI.DOUBLE], root=0)
+if cart_comm.rank == 0:
+    global_domain_array = np.concatenate(local_domain_arrays, axis=0)
+    global_iteration_array = np.concatenate(local_iteration_arrays, axis=0)
+    global_distance_array = np.concatenate(local_distance_arrays, axis=0)
 
 if cart_comm.rank == 0:
 

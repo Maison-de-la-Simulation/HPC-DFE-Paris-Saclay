@@ -7,14 +7,14 @@
 # On illustre ici son fonctionnement par une communication en anneau.
 # Chaque processus envoie un message à son voisin de rang supérieur.
 # et reçoit un message de son voisin de rang inférieur.
-# On effectue un anneau périodique.
+# On effectue un anneau périodique, ce qui signifie que le processus 0 reçoit du dernier processus. Inversement, le dernier processus doit envoyer au premier processus.
 # On a ici N processus, le rang 0 envoie au rang 1, le rang 1 envoie au rang 2, ..., le rang N-1 envoie au rang 0.
 #
 #      0 ----> 1 ----> 2 ----> ..... ----> N -1
 #      ^                                   |
 #      |___________________________________|
 #
-
+# Ici, chaque processus envoie son propre numéro de rang au rang suivant et reçoit le numéro de rang du rang précédent.
 #
 # ______________________________________________________________________________
 

@@ -1,6 +1,6 @@
 # IV. Etude de performance
 
-In this final part, we will now examine the performance of the parallel code. To do so, we will look at the two types of scalability: weak and strong scaling. In each case, you will conduct your own study using the Ruche supercomputer.
+In this final part, we will now examine the performance of the parallel code. To do so, we will look at the two types of scalability: weak and strong scaling. In each case, you will conduct your own study using a supercomputer managed by Slurm.
 
 ### 1. Weak scaling study
 

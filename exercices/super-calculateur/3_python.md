@@ -2,11 +2,7 @@
 
 Cet exercice a pour but de vous familiariser avec le lancement de script Python sur un noeud de calcul.
 
-sur la frontale, n'oubliez pas de charger l'environnement Python :
-
-```bash
-source /gpfs/workdir/labotm/Installations/miniforges3/m2dfe_env.sh
-```
+Sur la frontale, n'oubliez pas de charger l'environnement Python du cours (NumPy, mpi4py), avec les modules ou l'environnement conda de votre calculateur (voir l'exercice 1).
 
 1) Nous allons maintenant préparer un script pour lancer un script Python depuis un noeud de calcul.
 
@@ -29,14 +25,15 @@ cd test_slurm_python
 #SBATCH --error=error             # fichier qui réceptionne la sortie d'erreur
 #SBATCH --ntasks=1                # Nombre d'unité de calcul ou de processus MPI
 #SBATCH --time=00:05:00           # Temps souhaité pour la réservation
-#SBATCH --partition=cpu_short     # Partition des jobs rapides
+#SBATCH --partition=<partition>   # Partition des jobs courts : à adapter à votre calculateur
 
 # Permet de s'assurer que l'exécution a lieu dans le dossier de soumission du job
 cd $SLURM_SUBMIT_DIR
 
 set -x
 
-source /gpfs/workdir/labotm/Installations/miniforges3/m2dfe_env.sh
+# Chargement de l'environnement Python du cours (NumPy, mpi4py) :
+# à adapter à votre calculateur, par exemple : module load python openmpi
 
 python hello.py
 ```

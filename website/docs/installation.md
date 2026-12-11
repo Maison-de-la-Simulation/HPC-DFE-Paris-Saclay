@@ -1,7 +1,7 @@
 # Installer le cours sur son ordinateur
 
-Les exercices et les TPs fonctionnent sur le super-calculateur Ruche, où
-tout est déjà installé. Pour travailler aussi sur votre ordinateur, il
+Les exercices et les TPs fonctionnent sur un super-calculateur, où les
+outils sont en général fournis sous forme de modules. Pour travailler aussi sur votre ordinateur, il
 faut installer quelques outils, puis récupérer le dépôt du cours.
 
 ## Ce qu'il faut installer
@@ -70,7 +70,7 @@ Choisissez l'onglet de votre système :
     Sous Windows, le plus simple est d'utiliser **WSL** (*Windows
     Subsystem for Linux*) : un vrai Linux Ubuntu, intégré à Windows. Vous
     utilisez alors exactement les mêmes commandes que sur Linux et sur
-    Ruche.
+    un super-calculateur.
 
     1. Ouvrez **PowerShell en tant qu'administrateur** (clic droit sur le
        menu Démarrer, puis *Terminal (administrateur)*) et lancez :
@@ -102,7 +102,7 @@ Choisissez l'onglet de votre système :
         [Microsoft MPI](https://learn.microsoft.com/message-passing-interface/microsoft-mpi).
         La commande de lancement est alors `mpiexec -n 4` au lieu de
         `mpirun -np 4`. Cette solution est déconseillée pour ce cours :
-        les commandes diffèrent de celles de Ruche et des énoncés.
+        les commandes diffèrent de celles des super-calculateurs et des énoncés.
 
 ## 2. Récupérer le dépôt du cours
 
@@ -330,7 +330,7 @@ Python. Son utilisation est présentée dans le chapitre
     fichier produit dans WSL, passez par le dossier Linux, accessible depuis
     l'explorateur Windows à l'adresse `\\wsl$\Ubuntu\home\<votre_login>`.
 
-Sur Ruche, il est plus simple de rapatrier les fichiers sur votre ordinateur
+Sur un super-calculateur, il est plus simple de rapatrier les fichiers sur votre ordinateur
 (avec `scp` ou FileZilla, voir
 [Connexion et environnement](super-calculateur/environnement.md)) et de les
 ouvrir avec votre ParaView local.

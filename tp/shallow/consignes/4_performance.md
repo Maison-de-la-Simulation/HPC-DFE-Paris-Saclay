@@ -2,7 +2,7 @@
 
 Dans cette dernière partie, nous allons maintenant étudier la performance du code parallèle.
 Pour cela nous allons regarder les deux types de passage à l'échelle que sont le *weak* ou *strong scaling*.
-Dans chaque cas, vous ferez votre propre étude en utilisant le super-calculateur Ruche.
+Dans chaque cas, vous ferez votre propre étude en utilisant le super-calculateur.
 
 ### 1. Analyse du code avec sorties
 
@@ -30,7 +30,7 @@ La charge par unité de calcul et donc par coeur reste constante.
 Le passage à l'échelle faible étudie la capacité d'un code à simuler un problème plus grand avec plus de ressource en un temps donné.
 Dans les études de passage à l'échelle faible, on désactivera les sorties sur le disque.
 
-a) Réalisez une étude de passage à l'échelle faible en utilisant 1, 2, 4, 8, 16 et 40 coeurs. Rappelons qu'un noeud CPU de Ruche se compose de 2 sockets de 20 coeurs chacun.
+a) Réalisez une étude de passage à l'échelle faible en utilisant 1, 2, 4, 8, 16 et 40 coeurs. Adaptez le nombre maximal de coeurs à la taille d'un noeud de votre calculateur (voir la partie II).
 
 La simulation utilisant un seul coeur (équivalent séquentiel) aura les paramètres suivants :
 

@@ -4,11 +4,7 @@ Cet exercice a pour but de vous familiariser avec le lancement de script Python 
 
 Nous allons préparer un script pour lancer un script Python depuis un noeud de calcul en utilisant plusieurs coeurs.
 
-N'oubliez pas de charger votre environnement :
-
-```bash
-source /gpfs/workdir/labotm/Installations/miniforges3/m2dfe_env.sh
-```
+N'oubliez pas de charger l'environnement Python du cours (NumPy, mpi4py), avec les modules ou l'environnement conda de votre calculateur (voir l'exercice 1).
 
 1) Vous allez d'abord créer un nouveau dossier `test_slurm_python_parallel` et vous y rendre :
 
@@ -29,12 +25,13 @@ cd test_slurm_python_parallel
 #SBATCH --error=error             # fichier qui réceptionne la sortie d'erreur
 #SBATCH --ntasks=1                # Nombre d'unité de calcul ou de processus MPI
 #SBATCH --time=00:05:00           # Temps souhaité pour la réservation
-#SBATCH --partition=cpu_short     # Partition des jobs rapides
+#SBATCH --partition=<partition>   # Partition des jobs courts : à adapter à votre calculateur
 
 # Permet de s'assurer que l'exécution a lieu dans le dossier de soumission du job
 cd $SLURM_SUBMIT_DIR
 
-source /gpfs/workdir/labotm/Installations/miniforges3/m2dfe_env.sh
+# Chargement de l'environnement Python du cours (NumPy, mpi4py) :
+# à adapter à votre calculateur, par exemple : module load python openmpi
 
 mpirun -np 1 python main.py
 ```
@@ -74,12 +71,13 @@ cat output
 #SBATCH --error=error             # fichier qui réceptionne la sortie d'erreur
 #SBATCH --ntasks=2                # Nombre d'unité de calcul ou de processus MPI
 #SBATCH --time=00:05:00           # Temps souhaité pour la réservation
-#SBATCH --partition=cpu_short     # Partition des jobs rapides
+#SBATCH --partition=<partition>   # Partition des jobs courts : à adapter à votre calculateur
 
 # Permet de s'assurer que l'exécution a lieu dans le dossier de soumission du job
 cd $SLURM_SUBMIT_DIR
 
-source /gpfs/workdir/labotm/Installations/miniforges3/m2dfe_env.sh
+# Chargement de l'environnement Python du cours (NumPy, mpi4py) :
+# à adapter à votre calculateur, par exemple : module load python openmpi
 
 mpirun -np 2 python main.py
 ```

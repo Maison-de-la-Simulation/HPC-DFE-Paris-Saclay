@@ -3,13 +3,6 @@
 Ce premier exercise a simplement pour but de créer un premier programme MPI en Python
 capable de récupérer le nombre total de rangs et d'afficher pour chaque rang leur numéro dans le communicateur par défaut (`MPI_COMM_WORLD`).
 
-> [!WARNING]  
-> n'oubliez pas de charger miniforge avant de commencer cet exercice.
-
-```bash
-source /gpfs/workdir/labotm/Installations/miniforges3/m2dfe_env.sh
-```
-
 ## Consignes
 
 1. Complétez la ligne permettant d’initialiser MPI avec la fonction python correspondante : `MPI.Init()`. 
@@ -42,7 +35,7 @@ En C, C++ ou Fortran, elle serait obligatoire.
 mpirun -np N python main.py
 ```
 
-vous pouvez exécuter le code sur votre machine ou sur la frontale de Ruche pour commencer.
+vous pouvez exécuter le code sur votre machine ou sur la frontale du super-calculateur pour commencer.
 Vous obtenez normalement une réponse de chaque processus comme cela :
 
 ```
@@ -52,4 +45,4 @@ Vous obtenez normalement une réponse de chaque processus comme cela :
  Je suis le rang   3 /  3
 ```
 
-6) Refaite la même chose en utilisant un noeud de Ruche. Pour cela, vous devez créer un script de lancement SLURM et lancer le job sur un noeud de calcul. Vous pouvez vous utiliser l'exercice 4 sur Ruche pour cela.
+6) Refaite la même chose en utilisant un noeud de calcul du super-calculateur. Pour cela, vous devez créer un script de lancement SLURM et lancer le job sur un noeud de calcul. Vous pouvez vous aider de l'exercice 4 sur le super-calculateur pour cela.

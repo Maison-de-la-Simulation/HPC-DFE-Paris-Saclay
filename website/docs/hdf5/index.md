@@ -356,7 +356,7 @@ python check.py methode3.h5
 Sans écran, l'option `--save champ.png` enregistre l'image au lieu de
 l'afficher.
 
-**La comparaison.** Sur Ruche, comparez les temps des trois méthodes pour
+**La comparaison.** Sur un super-calculateur, comparez les temps des trois méthodes pour
 un gros tableau et un nombre croissant de processus, puis discutez du
 nombre de fichiers produits, de la mémoire nécessaire au rang 0 et du
 passage à l'échelle.
@@ -369,7 +369,8 @@ passage à l'échelle.
 
     La méthode 3 nécessite h5py compilé avec MPI (voir la section
     précédente). Sans lui, réalisez les méthodes 1 et 2 sur votre
-    ordinateur et la méthode 3 sur Ruche.
+    ordinateur et la méthode 3 sur un super-calculateur où h5py parallèle
+    est disponible.
 
 ## Bilan
 

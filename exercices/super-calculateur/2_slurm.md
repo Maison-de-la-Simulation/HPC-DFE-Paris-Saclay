@@ -1,16 +1,18 @@
-# Exercice: lancement d'un job avec Slurm sur Ruche
+# Exercice: lancement d'un job avec Slurm
 
-Avant de commencer cet exercice, vous devez être connecté au super-calculateur Ruche.
+Avant de commencer cet exercice, vous devez être connecté au super-calculateur.
 
 Dans cet exercice nous allons lancer un *job* SLURM sur un noeud de calcul.
 Nous allons utiliser un script de lancement pour cela.
 
-Le but de cet exercice est de vous familiariser avec le lancement de jobs sur Ruche et de récupérer des informations sur la machine.
+Le but de cet exercice est de vous familiariser avec le lancement de jobs sur un calculateur géré par Slurm et de récupérer des informations sur la machine.
 
-1) Rendez-vous dans votre espace de travail $WORKDIR qui est plus approprié pour ce cours :
+Pensez à remplacer `<partition>` dans les scripts par le nom d'une partition de votre calculateur, adaptée aux jobs courts (la commande `sinfo` liste les partitions disponibles).
+
+1) Rendez-vous dans votre espace de travail, plus approprié pour ce cours (son nom dépend du calculateur : `$WORK`, `$WORKDIR`, `$SCRATCH`…) :
 
 ```bash
-cd $WORKDIR
+cd $WORK
 ```
 
 2) Créer un dossier `test_slurm` et rendez-vous dedans :
@@ -29,7 +31,7 @@ cd test_slurm
 #SBATCH --error=error             # fichier qui réceptionne la sortie d'erreur
 #SBATCH --ntasks=1                # Nombre d'unité de calcul ou de processus MPI
 #SBATCH --time=00:05:00           # Temps souhaité pour la réservation
-#SBATCH --partition=cpu_short     # Partition des jobs rapides
+#SBATCH --partition=<partition>   # Partition des jobs courts : à adapter à votre calculateur
 
 # Permet de s'assurer que l'exécutiona lieu dans le dossier de soumission du job
 cd $SLURM_SUBMIT_DIR
@@ -67,7 +69,7 @@ cat error
 Si tout s'est bien passé, la sortie standard se trouve dans le fichier `output` avec la sortie de la commande `lscpu`
 et la sortie d'erreur dans le fichier `error` avec rien dedans.
 
-Vous devriez avoir quelque chose comme ça : 
+Vous devriez avoir quelque chose comme ça (ici pour un noeud composé de 2 processeurs Intel de 20 coeurs ; le résultat dépend de votre calculateur) : 
     
 ```bash
 Architecture:          x86_64

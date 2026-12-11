@@ -92,7 +92,7 @@ Dans le cas parfait, \(N\) processus vont \(N\) fois plus vite :
 
     Mesurer les temps de calcul du code d'intégration numérique de
     l'exercice 8, puis réaliser une étude de scalabilité faible et forte
-    sur Ruche.
+    sur un super-calculateur.
 
     :material-file-document: [Énoncé de l'exercice](https://github.com/Maison-de-la-Simulation/HPC-DFE-Paris-Saclay/tree/master/exercices/performance)
 
