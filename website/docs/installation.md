@@ -19,6 +19,14 @@ faut installer quelques outils, puis récupérer le dépôt du cours.
 
 ## 1. Installer Git, Python et MPI
 
+!!! tip "Vous utilisez Anaconda ?"
+
+    conda installe lui-même Python et MPI dans son environnement. Dans
+    cette étape, il vous suffit d'installer **Git**, puis de suivre
+    l'onglet **Anaconda / conda** de l'[étape 3](#3-installer-les-bibliotheques-python).
+    Sous Windows, installez quand même WSL comme décrit ci-dessous : c'est
+    la solution conseillée, aussi avec conda.
+
 Choisissez l'onglet de votre système :
 
 === ":material-linux: Linux"
@@ -124,25 +132,7 @@ Le dossier `HPC-DFE-Paris-Saclay` contient tout le cours : `exercices/`,
 
 ## 3. Installer les bibliothèques Python
 
-On installe les bibliothèques dans un **environnement virtuel**, propre au
-cours, pour ne pas toucher au Python du système :
-
-```bash
-# Création de l'environnement (une seule fois)
-python3 -m venv .venv
-
-# Activation (à refaire dans chaque nouveau terminal)
-source .venv/bin/activate
-
-# Installation des bibliothèques du cours
-pip install -r requirements.txt
-```
-
-Quand l'environnement est activé, son nom `(.venv)` apparaît au début de
-la ligne de commande.
-
-Le fichier `requirements.txt`, à la racine du dépôt, contient toutes les
-bibliothèques utilisées dans les exercices et les TPs :
+Les bibliothèques du cours sont :
 
 - **nécessaires à tout le cours** : NumPy, Matplotlib, SciPy et mpi4py ;
 - **facultatives**, selon l'exercice ou le TP :
@@ -150,30 +140,95 @@ bibliothèques utilisées dans les exercices et les TPs :
       le TP Kelvin-Helmholtz ;
     - **VTK**, uniquement pour le TP Mandelbulb.
 
-Vous pouvez retirer les lignes `h5py` et `vtk` du fichier si vous n'en avez
-pas besoin. Chaque TP a aussi son propre fichier `requirements.txt`, si vous
-ne voulez installer que ce dont il a besoin :
+Choisissez l'onglet correspondant à votre installation de Python :
 
-```bash
-pip install -r tp/mandelbulb/requirements.txt
-```
+=== ":material-language-python: pip (environnement virtuel)"
 
-!!! note "h5py et l'écriture parallèle"
-
-    La version de h5py installée par pip ne gère pas l'écriture parallèle
-    de fichiers HDF5. Elle suffit pour la plupart du cours ; pour la
-    version parallèle, voir l'[étape 4](#4-installer-hdf5-en-version-parallele-facultatif).
-
-??? note "Alternative : conda"
-
-    Si vous utilisez déjà [conda](https://conda-forge.org/) (Miniforge,
-    Anaconda), vous pouvez tout installer, y compris MPI, avec une seule
-    commande, sous Linux comme sous macOS :
+    On installe les bibliothèques dans un **environnement virtuel**, propre
+    au cours, pour ne pas toucher au Python du système :
 
     ```bash
+    # Création de l'environnement (une seule fois)
+    python3 -m venv .venv
+
+    # Activation (à refaire dans chaque nouveau terminal)
+    source .venv/bin/activate
+
+    # Installation des bibliothèques du cours
+    pip install -r requirements.txt
+    ```
+
+    Quand l'environnement est activé, son nom `(.venv)` apparaît au début de
+    la ligne de commande.
+
+    Le fichier `requirements.txt`, à la racine du dépôt, contient toutes les
+    bibliothèques listées ci-dessus. Vous pouvez retirer les lignes `h5py`
+    et `vtk` si vous n'en avez pas besoin. Chaque TP a aussi son propre
+    fichier `requirements.txt`, si vous ne voulez installer que ce dont il
+    a besoin :
+
+    ```bash
+    pip install -r tp/mandelbulb/requirements.txt
+    ```
+
+    !!! note "h5py et l'écriture parallèle"
+
+        La version de h5py installée par pip ne gère pas l'écriture parallèle
+        de fichiers HDF5. Elle suffit pour la plupart du cours ; pour la
+        version parallèle, voir l'[étape 4](#4-installer-hdf5-en-version-parallele-facultatif).
+
+=== ":material-snake: Anaconda / conda"
+
+    Avec [Anaconda](https://www.anaconda.com/download) ou
+    [Miniforge](https://conda-forge.org/download/), on crée un
+    **environnement conda** propre au cours, nommé ici `hpc`. Le canal
+    `conda-forge` fournit toutes les bibliothèques, **y compris Open MPI** :
+    pas besoin d'installer MPI à part.
+
+    Sous **Linux**, **macOS** ou **WSL**, dans un terminal (sous Windows
+    natif : *Anaconda Prompt*, voir plus bas) :
+
+    ```bash
+    # Création de l'environnement (une seule fois)
     conda create -n hpc -c conda-forge python numpy matplotlib scipy mpi4py openmpi h5py vtk
+
+    # Activation (à refaire dans chaque nouveau terminal)
     conda activate hpc
     ```
+
+    Quand l'environnement est activé, son nom `(hpc)` apparaît au début de
+    la ligne de commande. Vous pouvez retirer `h5py` et `vtk` de la
+    commande si vous n'en avez pas besoin.
+
+    !!! warning "N'installez pas mpi4py avec pip dans un environnement conda"
+
+        `pip install mpi4py` compilerait mpi4py avec le MPI du système, et
+        non avec celui de conda : les deux se mélangent et les programmes
+        plantent ou tournent sur un seul processus. Dans l'environnement
+        `hpc`, installez les bibliothèques avec `conda install -c conda-forge ...`.
+
+    Vérifiez que `mpirun` est bien celui de l'environnement conda :
+
+    ```bash
+    which mpirun    # doit afficher un chemin contenant envs/hpc
+    ```
+
+    ??? note "Anaconda sous Windows, sans WSL"
+
+        Open MPI n'existe pas pour Windows. Dans l'*Anaconda Prompt*, on
+        utilise à la place Microsoft MPI, fourni par conda-forge :
+
+        ```bash
+        conda create -n hpc -c conda-forge python numpy matplotlib scipy mpi4py msmpi h5py vtk
+        conda activate hpc
+        ```
+
+        La commande de lancement est alors `mpiexec -n 4 python main.py`
+        au lieu de `mpirun -np 4 python main.py`. Comme pour MS-MPI à
+        l'étape 1, cette solution fonctionne pour les exercices mais reste
+        déconseillée : les commandes diffèrent de celles des
+        super-calculateurs et des énoncés, et les étapes 4 et 5 ne sont pas
+        disponibles. Préférez installer Miniforge **dans WSL**.
 
 ## 4. Installer HDF5 en version parallèle (facultatif)
 
@@ -185,7 +240,8 @@ fonctionne avec le h5py installé à l'étape 3.
 L'écriture parallèle demande une version de h5py **compilée avec MPI**,
 ce que pip ne fournit pas : il faut d'abord installer la bibliothèque
 HDF5 en version parallèle, puis recompiler h5py avec elle. Lancez ces
-commandes avec l'environnement `.venv` activé.
+commandes avec l'environnement `.venv` activé. Avec Anaconda, une seule
+commande suffit : voir l'encadré « Avec conda » plus bas.
 
 === ":material-linux: Linux"
 
@@ -232,7 +288,8 @@ python -c "import h5py; print(h5py.get_config().mpi)"   # doit afficher True
 
 ??? note "Avec conda"
 
-    conda-forge fournit directement une version de h5py compilée avec MPI :
+    conda-forge fournit directement une version de h5py compilée avec MPI.
+    Avec l'environnement `hpc` activé :
 
     ```bash
     conda install -c conda-forge "h5py=*=mpi_openmpi*"
@@ -250,7 +307,8 @@ sans rassembler tout le domaine sur un seul processus (voir le chapitre
 
 mpi4py-fft s'appuie sur la bibliothèque [FFTW](https://www.fftw.org/), qu'il
 faut installer avant le paquet Python. Lancez ces commandes avec
-l'environnement `.venv` activé.
+l'environnement `.venv` activé. Avec Anaconda, une seule commande suffit :
+voir l'encadré « Avec conda » plus bas.
 
 === ":material-linux: Linux"
 
@@ -280,7 +338,8 @@ python -c "import mpi4py_fft; print(mpi4py_fft.__version__)"
 
 ??? note "Avec conda"
 
-    conda-forge fournit mpi4py-fft avec FFTW, en une seule commande :
+    conda-forge fournit mpi4py-fft avec FFTW, en une seule commande. Avec
+    l'environnement `hpc` activé :
 
     ```bash
     conda install -c conda-forge mpi4py-fft
@@ -399,8 +458,25 @@ git pull
 
 ??? question "`ModuleNotFoundError: No module named 'mpi4py'`"
 
-    L'environnement virtuel n'est pas activé dans ce terminal. Relancez
-    `source .venv/bin/activate` depuis le dossier du dépôt.
+    L'environnement n'est pas activé dans ce terminal. Relancez
+    `source .venv/bin/activate` depuis le dossier du dépôt, ou
+    `conda activate hpc` avec Anaconda.
+
+??? question "Avec conda, chaque processus affiche `Je suis le rang 0 sur 1`"
+
+    `mpirun` et mpi4py ne viennent pas de la même installation de MPI :
+    en général, `mpirun` est celui du système, et mpi4py celui de conda.
+    Vérifiez avec `which mpirun` que la commande vient de l'environnement
+    `hpc` (le chemin doit contenir `envs/hpc`). Sinon, installez Open MPI
+    dans l'environnement :
+
+    ```bash
+    conda install -c conda-forge openmpi
+    ```
+
+    Vérifiez aussi que mpi4py n'a pas été installé avec pip : dans
+    `conda list mpi4py`, la dernière colonne doit indiquer `conda-forge`
+    et non `pypi`.
 
 ??? question "`Unable to load dependency HDF5` en compilant h5py"
 
