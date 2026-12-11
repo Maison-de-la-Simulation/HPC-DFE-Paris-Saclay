@@ -102,11 +102,16 @@ if rank == destination:
 
 !!! tip "Minuscules ou majuscules ?"
 
-    `send` et `recv` envoient des objets Python ; `Send` et `Recv`
-    envoient directement des tableaux NumPy, beaucoup plus vite pour de
-    gros volumes. Voir
+    `send` et `recv` envoient des objets Python, et `recv` **renvoie** le
+    message reçu. `Send` et `Recv` envoient directement des tableaux NumPy,
+    beaucoup plus vite pour de gros volumes. Plus proches du C, elles
+    prennent le **tableau de réception en argument** : il faut le créer
+    avant l'appel, et `Recv` le remplit au lieu de renvoyer une valeur. Voir
     [Deux familles de fonctions](python-c-fortran.md#deux-familles-de-fonctions-minuscules-et-majuscules)
     dans la partie 6.
+
+    Dans ce cours, on utilisera uniquement la version Python, en
+    **minuscules** (`send`, `recv`…).
 
 ## Anatomie d'une communication
 

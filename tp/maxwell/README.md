@@ -208,7 +208,7 @@ Pour g++:
 g++ -O3 main.cpp -o exe
 ```
 
-Pour Intel (sur Ruche par exemple) :
+Pour Intel (sur un super-calculateur par exemple) :
 ```bash
 icpc -O3 main.cpp -o exe
 ```

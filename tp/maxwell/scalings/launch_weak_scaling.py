@@ -20,7 +20,7 @@ for cores in number_of_cores:
     script += "#SBATCH --ntasks={}                # Nombre d'unité de calcul ou de processus MPI \n".format(cores)
     script += "#SBATCH --nodes={}                # Nombre d'unité de calcul ou de processus MPI \n".format(nodes)
     script += "#SBATCH --time=00:01:00           # Temps souhaité pour la réservation \n"
-    script += "#SBATCH --partition=cpu_short     # Partition des jobs rapides \n"
+    script += "#SBATCH --partition=<partition>   # Partition des jobs courts : à adapter à votre calculateur \n"
     script += "source ~/env_dfe_hpc.sh \n"
     script += "et -x \n"
     script += "cd ${SLURM_SUBMIT_DIR} \n"

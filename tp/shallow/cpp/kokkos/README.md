@@ -5,7 +5,7 @@
 CXX=clang++ cmake ../ -DKokkos_ROOT=/Users/mathieu/Codes/kokkos/install/
 ```
 
-## Compilation GPU on Ruche with GCC
+## Compilation GPU (NVIDIA V100) with GCC
 
 ```bash
 CXX=g++ cmake ../ -DKokkos_ROOT=${KOKKOS_HOME}/install/

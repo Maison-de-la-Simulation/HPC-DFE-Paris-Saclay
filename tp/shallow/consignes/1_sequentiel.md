@@ -1,7 +1,7 @@
 ## I. Découverte du code séquentiel
 
 Cette première partie a pour but de vous familiariser avec le code séquentiel fourni.
-Vous pouvez le faire tourner sur Ruche en n'utilisant qu'un seul coeur ou sur votre machine personnelle.
+Vous pouvez le faire tourner sur le super-calculateur en n'utilisant qu'un seul coeur ou sur votre machine personnelle.
 
 **Question 1.1 - première exécution :** Maintenant que vous avez une vision globale du code séquentiel, compilez et exécutez-le avec les paramètres par défaut.
 

@@ -92,19 +92,13 @@ print_time(comm, "Méthode 1 (un fichier par rang)", end_time - start_time)
 
 start_time = MPI.Wtime()
 
-# Les bandes n'ont pas toutes la même taille : on utilise Gatherv.
-# count : nombre de valeurs envoyées par chaque rang (n_local * Ny)
-# displacement : position de la première valeur de chaque rang dans le
-# tableau global, vu comme un tableau 1D (start * Ny)
-count = [block_rows(Nx, number_of_ranks, r)[1] * Ny for r in range(number_of_ranks)]
-displacement = [block_rows(Nx, number_of_ranks, r)[0] * Ny for r in range(number_of_ranks)]
+# gather renvoie sur le rang 0 la liste des bandes de chaque rang, dans
+# l'ordre des rangs. Les bandes peuvent avoir des tailles différentes.
+bandes = comm.gather(local, root=0)
 
+# Le rang 0 empile les bandes selon x pour former le tableau global (Nx, Ny)
 if rank == 0:
-    champ = np.empty((Nx, Ny), dtype=np.float64)
-else:
-    champ = None
-
-comm.Gatherv(local, [champ, count, displacement, MPI.DOUBLE], root=0)
+    champ = np.concatenate(bandes, axis=0)
 
 # Seul le rang 0 écrit le fichier
 if rank == 0:

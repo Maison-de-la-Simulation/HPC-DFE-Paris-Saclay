@@ -2,23 +2,19 @@
 
 Dans cette dernière partie, nous allons maintenant étudier la performance du code parallèle.
 Pour cela nous allons regarder les deux types de passage à l'échelle que sont le *weak* ou *strong scaling*.
-Dans chaque cas, vous serez amené à faire d'abord votre propre étude puis à étudier une étude faite sur le super-calculateur Ruche.
+Dans chaque cas, vous serez amené à faire d'abord votre propre étude puis à étudier une étude de référence faite sur un super-calculateur (scripts `strong_scaling_reference.py` et `weak_scaling_reference.py` du dossier `scalings`).
 
-Pour rappel, sur Ruche, vous pouvez charger soit l'environnement Intel :
+Pour rappel, sur un super-calculateur, vous pouvez en général charger soit l'environnement Intel, soit l'environnement GNU, à l'aide des modules. Les noms exacts dépendent du calculateur (`module avail`), par exemple pour Intel :
 ```bash
 module purge
-module load anaconda3/2022.10/gcc-11.2.0
-module load intel/20.0.4/gcc-4.8.5
-module load intel-mpi/2019.9.304/intel-20.0.4.304
+module load python intel intel-mpi
 export I_MPI_CXX=icpc
 ```
 
 Ou GNU :
 ```bash
 module purge
-module load anaconda3/2022.10/gcc-11.2.0
-module load gcc/11.2.0/gcc-4.8.5
-module load openmpi/4.1.1/gcc-11.2.0
+module load python gcc openmpi
 ```
 
 Vous pouvez compiler le code avec la commande suivante pour Intel : 
@@ -49,7 +45,7 @@ a) Effectuez un test de weak scaling jusqu'à 80 coeurs (2 noeuds) en choisissan
 - `ny = 512`
 - 2000 itérations
 
-Si les temps fluctuent beaucoup, il peut être nécessaire de faire une moyenne sur plusieurs simulations voir d'éliminer les points abérrants que l'on rencontre parfois sur Ruche (communications excessivement longues par rapport à la moyenne)
+Si les temps fluctuent beaucoup, il peut être nécessaire de faire une moyenne sur plusieurs simulations voir d'éliminer les points abérrants que l'on rencontre parfois sur les super-calculateurs (communications excessivement longues par rapport à la moyenne)
 
 b) Calculez quel est le coût mémoire théorique d'un domaine MPI en ne considérant que le poids des grilles (et pas toutes les petites variables)
 

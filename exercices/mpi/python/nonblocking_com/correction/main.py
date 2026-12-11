@@ -55,6 +55,9 @@ req_recv = comm.irecv(source=recv_rank, tag=tag)
 req_send.wait()
 recv_message = req_recv.wait()
 
+# Alternativement, on peut utiliser la fonction Waitall pour attendre que toutes les communications soient terminées :
+#_, recv_message = MPI.Request.Waitall([req_send, req_recv])
+
 # On affiche les résultats
 print("Le rang {} a reçu le message {} du rang {}.".format(rank, recv_message, recv_rank))
 

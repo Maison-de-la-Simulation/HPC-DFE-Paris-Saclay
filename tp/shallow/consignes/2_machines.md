@@ -2,7 +2,7 @@
 
 Dans cette deuxième partie, nous allons nous intéresser à la machine de calcul que vous allez utiliser.
 Il est important de bien comprendre les caractéristiques de la machine pour pouvoir paralléliser efficacement le code.
-Vous allez utiliser le supercalculateur Ruche de l'Université Paris-Saclay.
+Vous allez utiliser un super-calculateur dont les jobs sont gérés par Slurm.
 
 **Question 2.1 - Architecture de la machine parallèle :** Avant de travailler sur la parallélisation du code, il est important de regarder
 les propriétés de la machine parallèle que vous allez utiliser.
@@ -20,7 +20,7 @@ Cette commande vous donne toutes les informations qui concernent votre processeu
 La ligne `Nom de modèle` vous permet de récupérer le nom commercial du processeur et de faire une recherche Internet par exemple.
 La ligne `Liste de processeur(s)` vous donne le nombre total de coeurs disponible sur le noeud.
 
-- b) Récupérez le nom du modèle du processeur. Utilisez un moteur de recherche pour trouver la page associée sur le site Intel.
+- b) Récupérez le nom du modèle du processeur. Utilisez un moteur de recherche pour trouver la page associée sur le site du constructeur (Intel, AMD…).
 
 - c) Donnez le nombre de processeurs par noeuds (socket).
 

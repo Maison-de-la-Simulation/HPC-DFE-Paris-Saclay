@@ -139,7 +139,7 @@ Vérifiez-le pour 1, 2 et 4 processus.
    mpirun -np 4 python main.py --Nx 1024 --Ny 1024
    ```
 
-2. Sur Ruche, faites varier le nombre de processus (1, 2, 4, 8, 16, 32) et
+2. Sur un super-calculateur, faites varier le nombre de processus (1, 2, 4, 8, 16, 32) et
    tracez le temps des deux méthodes.
 
 3. Commentez :

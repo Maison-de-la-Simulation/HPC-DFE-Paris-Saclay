@@ -483,26 +483,17 @@ for it in range(iterations):
 
         local_timer_diags_start = MPI.Wtime()
 
+        # We use the MPI gather function to gather the local grids (without
+        # ghost cells) on rank 0: gather returns the list of local grids,
+        # ordered by rank, on rank 0 and None on the other ranks
+
+        local_heights = comm.gather(height[left_ghost_cell:local_size - right_ghost_cell], root=0)
+        local_qs = comm.gather(q[left_ghost_cell:local_size - right_ghost_cell], root=0)
+
         # The global grid is reconstructed from the local grids
-        global_height = np.zeros(N)
-        global_q = np.zeros(N)
-
-        # We use the MPI gather function to gather the local grids on the global grid
-
-        counts = comm.gather(len(height[left_ghost_cell:local_size - right_ghost_cell]), root=0)
-        comm.Gatherv(height[left_ghost_cell:local_size - right_ghost_cell], recvbuf=(global_height, counts), root=0)
-            
-        counts = np.array(comm.gather(len(q[left_ghost_cell:local_size - right_ghost_cell]), root=0))
-        comm.Gatherv(q[left_ghost_cell:local_size - right_ghost_cell], recvbuf=(global_q, counts), root=0)
-
-        # comm.Gather(
-        #     height[left_ghost_cell : local_size - right_ghost_cell],
-        #     global_height,
-        #     root=0,
-        # )
-        # comm.Gather(
-        #     q[left_ghost_cell : local_size - right_ghost_cell], global_q, root=0
-        # )
+        if rank == 0:
+            global_height = np.concatenate(local_heights)
+            global_q = np.concatenate(local_qs)
 
         if rank == 0:
 

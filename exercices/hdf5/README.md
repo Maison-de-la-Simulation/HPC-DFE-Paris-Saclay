@@ -52,13 +52,9 @@ première ligne `start` et le nombre de lignes `n_local` d'un rang.
   ```
 
   Si la commande affiche `False`, voir la section *Installer h5py en version
-  parallèle* du cours, ou réalisez la méthode 3 sur Ruche.
+  parallèle* du cours, ou réalisez la méthode 3 sur un super-calculateur où h5py parallèle est disponible.
 
-Sur Ruche, chargez l'environnement du cours avant de commencer :
-
-```bash
-source /gpfs/workdir/labotm/Installations/miniforges3/m2dfe_env.sh
-```
+Sur un super-calculateur, chargez l'environnement Python du cours (modules ou environnement conda, selon votre calculateur) avant de commencer.
 
 ## Consignes
 
@@ -79,7 +75,7 @@ source /gpfs/workdir/labotm/Installations/miniforges3/m2dfe_env.sh
 
 Chaque méthode écrit dans des fichiers différents, ce qui permet de les
 vérifier séparément avec `check.py`, qui affiche aussi le tableau
-reconstruit. Sans écran (par exemple sur Ruche sans affichage graphique),
+reconstruit. Sans écran (par exemple sur un super-calculateur sans affichage graphique),
 ajoutez l'option `--save champ.png` pour enregistrer l'image au lieu de
 l'afficher. Les outils HDF5 permettent aussi
 d'explorer un fichier :
@@ -113,12 +109,10 @@ Complétez la section `Méthode 1` de `main.py`.
 
 Complétez la section `Méthode 2` de `main.py`.
 
-1. Rassemblez toutes les bandes sur le rang 0. Les bandes n'ont pas toutes
-   la même taille : utilisez `comm.Gatherv`. Il faut lui donner, pour chaque
-   rang :
-   - `count` : le nombre de valeurs envoyées, soit `n_local * Ny` ;
-   - `displacement` : la position de la première valeur dans le tableau
-     global vu comme un tableau 1D, soit `start * Ny`.
+1. Rassemblez toutes les bandes sur le rang 0 avec `comm.gather`. Sur le
+   rang 0, `gather` renvoie la liste des bandes dans l'ordre des rangs, même
+   si elles n'ont pas toutes la même taille. Reconstituez ensuite le tableau
+   global en les mettant bout à bout selon x avec `np.concatenate`.
 
 2. Le rang 0, et lui seul, écrit le tableau global dans `methode2.h5`,
    dans un dataset `champ` avec l'attribut `number_of_ranks`.
@@ -161,7 +155,7 @@ Complétez la section `Méthode 3` de `main.py`.
 1. Le code affiche, pour chaque méthode, le temps d'écriture du rang le
    plus lent.
 
-2. Sur Ruche, comparez les trois méthodes pour un gros tableau (par
+2. Sur un super-calculateur, comparez les trois méthodes pour un gros tableau (par
    exemple `--Nx 20000 --Ny 20000`, soit 3,2 Go) et pour 4, 16 puis 40
    processus.
 

@@ -2,8 +2,8 @@
 
 **Dans cette section, vous devrez répondre aux questions dans votre rapport**
 
-Les études de passage à l'échelle ont été menées pour vous sur le super-calculateur
-RUCHE du [mésocentre du Moulon](http://mesocentre.centralesupelec.fr/) du Plateau de Saclay en utilisant les codes parallélisés avec OpenMP et MPI.
+Les études de passage à l'échelle ont été menées pour vous sur un super-calculateur
+en utilisant les codes parallélisés avec OpenMP et MPI.
 Chaque noeud de ce super-calculateur est un bi-socket.
 Chaque socket est équipé d'un processeur Intel Xeon Gold 6230 (génération Cascade Lake) de 20 coeurs.
 

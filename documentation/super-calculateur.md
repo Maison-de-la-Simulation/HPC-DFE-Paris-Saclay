@@ -1,8 +1,7 @@
-# Utilisation du super-calculateur Ruche
+# Utilisation d'un super-calculateur sous Slurm
 
-Ruche est un super-calculateur installé au [Mésocentre du Moulon](http://mesocentre.centralesupelec.fr/) sur le Campus de l'université Paris-Saclay. La partition CPU est composé de 216 noeuds bisocket Intel Cascadelake 6230 pour une puissance totale de 0.5 petaflops.
-
-La documentation du calculateur est disponible en ligne : https://mesocentre.pages.centralesupelec.fr/user_doc/
+Ce guide décrit l'utilisation d'un super-calculateur dont les jobs sont gérés par l'ordonnanceur [Slurm](https://slurm.schedmd.com/), ce qui est le cas de la plupart des calculateurs actuels.
+L'adresse de connexion, les noms des partitions, des espaces de stockage et des modules dépendent de chaque calculateur : reportez-vous à la documentation utilisateur du vôtre.
 
 ## Architecture d'un super-calculateur
 
@@ -22,31 +21,29 @@ En terme de stockage, il y a là aussi plusieurs partitions:
 - `$HOME` En général, une partition *home* avec peu de mémoire disponible et destionée surtout aux fichiers systèmes, aux scripts et aux bibliothèques légères.
 - `$WORK` Une partition *work* est disponible pour les codes, les bibliothèques lourdes et la généraion des données de simulation. C'est comme son nom l'indique la partition de travail.
 
-Pour accéder à l'espace *work*, il suffit de faire :
+Pour accéder à l'espace *work* (son nom exact dépend du calculateur : `$WORK`, `$WORKDIR`…), il suffit de faire :
 ```bash
 cd $WORK
 ```
 
-Vous pouvez savoir le taux d'utilisation de vos espaces de stockage en faisant :
+Vous pouvez savoir le taux d'utilisation de vos espaces de stockage avec la commande `quota`, ou avec la commande propre à votre centre de calcul indiquée dans sa documentation :
 
 ```bash
-ruche-quota -u <login>
+quota
 ```
-
-Où `<login>` doit être remplacé par votre login.
 
 
 ## Comment se connecter sur les noeuds de login
 
-La connexion à Ruche se fait par ssh en utilisant la commande :
+La connexion au super-calculateur se fait par ssh en utilisant la commande :
 
 ```bash
-ssh -XY <login>@ruche.mesocentre.universite-paris-saclay.fr
+ssh -XY <login>@<adresse-du-calculateur>
 ```
 
-Où `<login>` doit être remplacé par votre login.
+Où `<login>` doit être remplacé par votre login et `<adresse-du-calculateur>` par l'adresse de la frontale.
 
-Il est également possible de se connecter depuis un PC windows en utilisant le terminal Ubuntu, le logiciel Putty ou la machine virtuelle du Master. Plus d'information sur [cette page](https://mesocentre.pages.centralesupelec.fr/user_doc/ruche/03_connection_and_file_transfer/).
+Il est également possible de se connecter depuis un PC windows en utilisant le terminal Ubuntu, le logiciel Putty ou la machine virtuelle du Master.
 
 ## Utilisation des modules
 
@@ -72,7 +69,7 @@ La commande `module load <logiciel>` permet de charger un logiciel ou une biblio
 module load python
 ```
 
-Plus d'information sur le fonctionnement des modules : https://mesocentre.pages.centralesupelec.fr/user_doc/ruche/04_module_command/ 
+Les noms des modules dépendent du calculateur : utilisez `module avail` pour les trouver.
 
 ## Créer et lancer un job de calcul
 
@@ -88,7 +85,7 @@ Par exemple, voici le contenu d'un script `launch.sh`.
 #SBATCH --ntasks=2                # Nombre d'unité de calcul ou de processus MPI
 #SBATCH --nodes=1                 # Nombre de noeuds à exploiter
 #SBATCH --time=00:30:00           # Temps souhaité pour la réservation
-#SBATCH --partition=cpu_short     # Partition des jobs rapides
+#SBATCH --partition=<partition>   # Partition des jobs courts : à adapter à votre calculateur
 
 # To clean and load modules defined at the compile and link phases
 module purge
@@ -114,7 +111,7 @@ Pour donner notre *job* à l'ordonnanceur, on utilise la commande `sbatch`, par 
 sbatch launcher.sh
 ```
 
-Voir : https://mesocentre.pages.centralesupelec.fr/user_doc/ruche/06_slurm_jobs_management/ 
+Voir : https://slurm.schedmd.com/quickstart.html
 
 ## Gestion des travaux en cours
 
@@ -130,41 +127,39 @@ Un job peut être annulé en utilisant la commande :
 scancel <job id>
 ```
 
-Toutes les commandes de gestion des jobs sont ici : https://mesocentre.pages.centralesupelec.fr/user_doc/ruche/06_slurm_jobs_management/
+Toutes les commandes de gestion des jobs sont résumées ici : https://slurm.schedmd.com/pdfs/summary.pdf
 
 ## Les environnements possibles pour les exercices
 
-### GNU 11
+Les noms et versions exacts des modules dépendent du calculateur (`module avail`). À titre d'exemple :
+
+### GNU
 
 ```bash
 module purge
-module load anaconda3/2022.10/gcc-11.2.0
-module load gcc/11.2.0/gcc-4.8.5
-module load openmpi/4.1.1/gcc-11.2.0
+module load python gcc openmpi
 ```
 
-### Intel 20
+### Intel
 
 ```bash
 module purge
-module load anaconda3/2022.10/gcc-11.2.0
-module load intel/20.0.4/gcc-4.8.5
-module load intel-mkl/2020.4.304/intel-20.0.4.304
+module load python intel intel-mpi intel-mkl
 export I_MPI_CXX=icpc
 ```
 
-## Transfère de données avec Ruche
+## Transfère de données avec le super-calculateur
 
-Il existe différentes méthodes pour transférer des fichiers depuis son ordinateur vers Ruche ou inversement.
+Il existe différentes méthodes pour transférer des fichiers depuis son ordinateur vers le super-calculateur ou inversement.
 
 ### SCP
 
-La commande `scp` utilise le protocole ssh (celui que vous utilisez en ligne de commande pour vous connectez à Ruche) pour transférer des données.
+La commande `scp` utilise le protocole ssh (celui que vous utilisez en ligne de commande pour vous connectez au super-calculateur) pour transférer des données.
 
 Voici comment utiliser cette commande :
 
 ```bash
-scp <login>@@ruche.mesocentre.universite-paris-saclay.fr:<chemin vers fichier VTK sur ruche> <chemin où le mettre sur votre machine>
+scp <login>@<adresse-du-calculateur>:<chemin vers fichier VTK sur le calculateur> <chemin où le mettre sur votre machine>
 ```
 
 La commande `scp` utilise le protocole ssh et vous demandera votre mot de passe.
@@ -178,7 +173,7 @@ La commande `rsync` est utilisée pour faire de la synchronisation de données e
 ### Utilisation de FileZilla
 
 FileZilla est un logiciel de transfert de donnée utilisant les protocoles FTP et SFTP pour accéder à des espaces distants.
-Il est possible de se connnecter à Ruche via FileZilla en SFTP afin d'y transférer des données ainsi que pour éditer des fichiers par exemple.
+Il est possible de se connnecter au super-calculateur via FileZilla en SFTP afin d'y transférer des données ainsi que pour éditer des fichiers par exemple.
 
 Vous trouverez facilement sur le site officiel comment installer FileZilla.
 En fonction de votre OS, vous pouvez aussi passer par un magasin d'applicaiton ou un gestionnaire de paquet.
@@ -196,15 +191,15 @@ Vous ouvez alors la page suivante :
 
 Ici ajoutez un nouveau site :
 - choisissez la connexion de type SFTP
-- ajoutez le nom de domaine de ruche
+- ajoutez l'adresse de la frontale du calculateur
 - ajoutez votre login
 - choisissez si vous souhaitez enregistrer le mot de passer ou le retaper à chaque connexion
 
 Une fois les paramètres rentrées, il suffit de cliquer sur connexion pour accéder au serveur distant.
 
-### Utilisation de VSCode sur Ruche par ssh
+### Utilisation de VSCode sur le super-calculateur par ssh
 
-Il est possible d'utiliser VSCode sur Ruche pour éditer des fichiers directement sur le serveur distant.
+Il est possible d'utiliser VSCode sur le super-calculateur pour éditer des fichiers directement sur le serveur distant.
 
 Pour cela, il faut d'abord installer VSCode sur votre ordinateur.
 
@@ -214,15 +209,15 @@ Une fois l'extension installée, vous pouvez cliquer en bas à gauche sur l'icô
 
 <img src="../website/docs/assets/images/super-calculateur/vscode-remote-ssh.png" height="300">
 
-Choisissez ensuite l'option `Remote SSH: Connect to Host...` et entrez l'adresse de Ruche :
+Choisissez ensuite l'option `Remote SSH: Connect to Host...` et entrez l'adresse du super-calculateur :
 
 ```bash
-ssh -XY <login>@ruche.mesocentre.universite-paris-saclay.fr
+ssh -XY <login>@<adresse-du-calculateur>
 ```
 
-Entrez votre mot de passe et vous êtes connecté à Ruche.
+Entrez votre mot de passe et vous êtes connecté au super-calculateur.
 
-Une fois la connexion établie, vous pouvez ouvrir un terminal distant et travailler comme si vous étiez sur Ruche.
+Une fois la connexion établie, vous pouvez ouvrir un terminal distant et travailler comme si vous étiez sur le super-calculateur.
 
-Vous pouvez également ouvrir un dossier distant et travailler sur les fichiers directement sur Ruche en cliquant sur `Ouverture de dossier distant`.
+Vous pouvez également ouvrir un dossier distant et travailler sur les fichiers directement sur le super-calculateur en cliquant sur `Ouverture de dossier distant`.
 
