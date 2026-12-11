@@ -5,9 +5,9 @@ bloquantes de type `sendrecv`.
 On illustre ici son fonctionnement par une communication en anneau.
 Chaque processus envoie un message à son voisin de rang supérieur
 et reçoit de son voisin de rang inférieur.
-On effectue un anneau périodique.
+On effectue un anneau périodique, ce qui signifie que le processus 0 reçoit du dernier processus. Inversement, le dernier processus doit envoyer au premier processus.
 
-On fait en sorte que chaque rang envoie au rang supérieur la valeur de son propre rang.
+On fait en sorte que chaque rang envoie au rang supérieur la valeur de son propre **rang**.
 
 > [!WARNING]  
 > n'oubliez pas de charger miniforge avant de commencer cet exercice.
@@ -34,7 +34,7 @@ La première étape consiste à déterminer le contenu de ces variables pour cha
     }
 ```
 
-2. Complétez ensuite la fonction `sendrecv` pour effectuer l'anneau de communication décrit en introduction.
+2. Complétez ensuite la fonction `sendrecv` pour effectuer l'anneau de communication décrit en introduction. Rappelez-vous que chaque processus envoie son propre numéro de rang au suivant.
 
 Pour rappeln la fonction `sendrecv` s'écrit de la manière suivante :
 

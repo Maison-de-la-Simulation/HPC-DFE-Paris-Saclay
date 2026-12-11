@@ -243,5 +243,4 @@ environ `0.4 s` sur tous les rangs.
     - faire communiquer différents processus entre eux ;
     - gérer des chaînes de communication ;
     - demander une synchronisation explicite ;
-    - mesurer le temps total d'une section et rassembler les temps sur un
-      rang.
+    - mesurer le temps total d'une section ;
