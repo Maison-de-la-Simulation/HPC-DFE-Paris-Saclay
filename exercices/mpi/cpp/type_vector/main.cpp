@@ -9,7 +9,7 @@
 //
 //
 // Documentation supplémentaire :
-// - http://www.idris.fr/media/formations/mpi/idrismpi.pdf
+// - http://www.idris.fr/docs/formations/hpc/formation-mpi?tab=support+de+cours
 // - https://www.rookiehpc.com/mpi/docs/mpi_type_vector.php
 // ______________________________________________________________________________
 

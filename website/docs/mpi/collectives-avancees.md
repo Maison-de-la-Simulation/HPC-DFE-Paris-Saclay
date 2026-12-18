@@ -109,7 +109,7 @@ et connaissent le plus grand rang (`maximum`).
       son résultat : sinon, il n'y a rien à recouvrir.
 
 D'autres variantes sont à découvrir dans le
-[cours de l'IDRIS](http://www.idris.fr/formations/mpi/) et la
+[cours de l'IDRIS](http://www.idris.fr/docs/formations/hpc/formation-mpi?tab=support+de+cours) et la
 documentation de MPI.
 
 ## Bilan

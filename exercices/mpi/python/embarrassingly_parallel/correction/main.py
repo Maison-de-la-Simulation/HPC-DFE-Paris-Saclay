@@ -48,11 +48,17 @@ A = np.random.rand(local_N)
 B = np.random.rand(local_N)
 C = np.random.rand(local_N)
 
+# Tableau de travail préalloué une seule fois, en dehors de la zone chronométrée
+T = np.empty(local_N)
+
 # On récupère le temps avant :
 start_timer = MPI.Wtime()
 
-# Chaque rang fait fait des calculs sur son tableau
-A = 2.9*B + 5.2*C + 265.7*B*C + B**2 + C**2
+np.multiply(B, 2.9, out=A)                       # A  = 2.9*B
+np.multiply(C, 5.2, out=T);  A += T              # A += 5.2*C
+np.multiply(B, C, out=T); T *= 265.7; A += T     # A += 265.7*B*C
+np.multiply(B, B, out=T);  A += T                # A += B**2
+np.multiply(C, C, out=T);  A += T                # A += C**2
 
 # On récupère le temps après :
 stop_timer = MPI.Wtime()

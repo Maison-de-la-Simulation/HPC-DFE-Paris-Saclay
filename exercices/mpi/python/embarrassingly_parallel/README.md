@@ -24,6 +24,24 @@ Après cette étape, nous effectuons une boucle de calcul sur ces tableaux :
 A = 2.9*B + 5.2*C + 265.7*B*C + B**2 + C**2
 ```
 
+Écrite telle quelle, cette expression crée un nouveau tableau temporaire de taille `local_N` pour chaque opération (`*`, `+`, `**`) :
+Python évalue l'expression opération par opération et NumPy alloue un tableau pour chaque résultat intermédiaire.
+Ces allocations et les nombreux passages en mémoire qu'elles entraînent ralentissent fortement le calcul.
+Le code fourni effectue donc le même calcul en écrivant les résultats dans des tableaux existants (`A` et un tableau de travail `T` alloué une seule fois),
+grâce à l'argument `out=` des fonctions NumPy et aux opérateurs en place (`+=`, `*=`) :
+
+```python
+T = np.empty(local_N)  # tableau de travail, alloué une seule fois
+
+np.multiply(B, 2.9, out=A)                       # A  = 2.9*B
+np.multiply(C, 5.2, out=T);  A += T              # A += 5.2*C
+np.multiply(B, C, out=T); T *= 265.7; A += T     # A += 265.7*B*C
+np.multiply(B, B, out=T);  A += T                # A += B**2
+np.multiply(C, C, out=T);  A += T                # A += C**2
+```
+
+Attention : `A = A + T` crée un nouveau tableau, alors que `A += T` modifie directement `A`.
+
 3. Utilisez la fonction MPI du temps `MPI.Wtime()` pour calculer le *timer* avant et après la boucle de calcul.
 
 4. Mettre à jour l'affichage du temps de calcul pour chaque rang en utilisant les variables de temps avant et après le calcul.
