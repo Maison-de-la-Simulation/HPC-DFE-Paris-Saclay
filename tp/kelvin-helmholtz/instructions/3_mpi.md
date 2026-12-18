@@ -131,7 +131,15 @@ c) We will now adapt the function `save_snapshot` to make it work with MPI. The 
 
 3) **Parallel HDF5:** all ranks open the same HDF5 file with the `mpio` driver of `h5py`, create the datasets with their global shape `(Nx, Ny)`, and each rank writes its x-slab `[i_start:i_end]` with a collective write. This is the most scalable solution, and the file is identical to the sequential one, so the visualization scripts work unchanged.
 
-Implement the third method. It requires `h5py` built with MPI support (`python -c "import h5py; print(h5py.get_config().mpi)"` must print `True`, see step 4 of the [installation guide](https://maison-de-la-simulation.github.io/HPC-DFE-Paris-Saclay/installation.html)). If it is not available, start with the first method. During the performance tests, we will deactivate the snapshots.
+Implement the third method. It requires `h5py` built with MPI support (`python -c "import h5py; print(h5py.get_config().mpi)"` must print `True`, see step 4 of the [installation guide](https://maison-de-la-simulation.github.io/HPC-DFE-Paris-Saclay/installation.html)). During the performance tests, we will deactivate the snapshots.
+
+> **Alternative if parallel HDF5 is not available:** implement the first method instead, which works with the standard `h5py` installed by `pip`:
+>
+> - gather the x-slabs of `omega`, `ux` and `uy` on rank 0 with `comm.gather` (lowercase: it accepts slabs of different sizes and returns them in rank order);
+> - on rank 0 only, rebuild the global arrays of shape `(Nx, Ny)` by putting the slabs end to end along x with `np.concatenate(..., axis=0)`;
+> - still on rank 0 only, write the snapshot with the sequential `save_snapshot` function, unchanged.
+>
+> The files are identical to the sequential ones, so the visualization scripts and `compare.py` work unchanged. Explain in your report why this method does not scale: memory needed on rank 0, time during which the other ranks wait. If you have access to a supercomputer where parallel `h5py` is available, implement the third method there.
 
 b) Use the visualization script to visualize the snapshots. Add some images in your report.
 

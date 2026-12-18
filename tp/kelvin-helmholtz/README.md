@@ -139,6 +139,10 @@ The installation of MPI and of the parallel version of `h5py` is described in
 the [installation guide](https://maison-de-la-simulation.github.io/HPC-DFE-Paris-Saclay/installation.html)
 of the course (steps 1 and 4).
 
+If parallel `h5py` is not available, the standard version is enough: the
+snapshots can be gathered on rank 0, which writes them alone (see question 3.5
+of the [MPI instructions](./instructions/3_mpi.md)).
+
 The MPI version can also solve the Poisson equation with a distributed FFT,
 using the library [`mpi4py-fft`](https://mpi4py-fft.readthedocs.io/) (see
 question 3.3 of the [MPI instructions](./instructions/3_mpi.md)). This library
