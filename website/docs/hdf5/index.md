@@ -67,14 +67,25 @@ import numpy as np
 
 # Écriture (en séquentiel)
 with h5py.File("resultats.h5", "w") as f:
-    f.create_dataset("temperature", data=np.linspace(0.0, 1.0, 10))
-    f["temperature"].attrs["unite"] = "K"
+    # Un groupe, l'équivalent d'un dossier, avec un attribut
+    grp = f.create_group("temps_0010")
+    grp.attrs["temps"] = 0.1
+
+    # Un dataset dans ce groupe : son chemin est /temps_0010/temperature
+    dset = grp.create_dataset("temperature", data=np.linspace(0.0, 1.0, 10))
+    dset.attrs["unite"] = "K"
 
 # Lecture
 with h5py.File("resultats.h5", "r") as f:
-    T = f["temperature"][...]           # tableau NumPy
-    print(f["temperature"].attrs["unite"])
+    print(list(f.keys()))                       # ['temps_0010']
+    print(f["temps_0010"].attrs["temps"])       # 0.1
+    T = f["temps_0010/temperature"][...]        # tableau NumPy
+    print(f["temps_0010/temperature"].attrs["unite"])
 ```
+
+On peut aussi créer un dataset directement par son chemin, par exemple
+`f.create_dataset("temps_0010/temperature", data=...)` : h5py crée alors
+le groupe `temps_0010` s'il n'existe pas.
 
 ## Écrire en parallèle avec h5py
 

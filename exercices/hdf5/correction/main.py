@@ -74,7 +74,7 @@ start_time = MPI.Wtime()
 # Aucune communication : chaque rang écrit son propre fichier, avec en
 # attributs sa position dans le tableau global pour pouvoir le reconstruire
 with h5py.File(f"methode1_rang_{rank}.h5", "w") as f:
-    dset = f.create_dataset("champ", data=local)
+    dset = f.create_dataset("data", data=local)
     dset.attrs["start"] = start
     dset.attrs["global_shape"] = (Nx, Ny)
     dset.attrs["number_of_ranks"] = number_of_ranks
@@ -103,7 +103,7 @@ if rank == 0:
 # Seul le rang 0 écrit le fichier
 if rank == 0:
     with h5py.File("methode2.h5", "w") as f:
-        dset = f.create_dataset("champ", data=champ)
+        dset = f.create_dataset("data", data=champ)
         dset.attrs["number_of_ranks"] = number_of_ranks
 
 end_time = MPI.Wtime()
@@ -124,7 +124,7 @@ if h5py.get_config().mpi:
     # Tous les rangs ouvrent le même fichier avec le pilote "mpio"
     with h5py.File("methode3.h5", "w", driver="mpio", comm=comm) as f:
         # Collectif : tous les rangs créent le dataset de taille globale
-        dset = f.create_dataset("champ", (Nx, Ny), dtype="f8")
+        dset = f.create_dataset("data", (Nx, Ny), dtype="f8")
         dset.attrs["number_of_ranks"] = number_of_ranks
 
         # Chaque rang écrit sa bande, collectivement
