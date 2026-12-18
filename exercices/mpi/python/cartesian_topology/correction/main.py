@@ -34,7 +34,7 @@ rank = comm.Get_rank()
 ndims = 2
 
 # On définit le nombre de processus par dimension
-dims = [10, 5]
+dims = [4, 5]
 
 # On définit si les dimensions sont périodiques ou non
 periods = [False, False]

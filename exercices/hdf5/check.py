@@ -48,14 +48,14 @@ files = sorted(args.files)
 if len(files) == 1:
     # Un seul fichier contenant le tableau global
     with h5py.File(files[0], "r") as f:
-        champ = f["champ"][...]
-        number_of_ranks = int(f["champ"].attrs["number_of_ranks"])
+        champ = f["data"][...]
+        number_of_ranks = int(f["data"].attrs["number_of_ranks"])
 else:
     # Un fichier par rang : chaque fichier contient sa bande et sa position
     blocks = []
     for name in files:
         with h5py.File(name, "r") as f:
-            dset = f["champ"]
+            dset = f["data"]
             blocks.append((int(dset.attrs["start"]), dset[...],
                            tuple(dset.attrs["global_shape"]),
                            int(dset.attrs["number_of_ranks"])))

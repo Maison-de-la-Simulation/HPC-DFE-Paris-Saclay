@@ -20,6 +20,8 @@ contiguës, une par rang. Chaque rang remplit sa bande avec **son numéro de
 rang**. Quand `Nx` n'est pas divisible par le nombre de rangs, les premiers
 rangs reçoivent une ligne de plus.
 
+Dans le fichier `hdf5`, le dataset devra s'appeler `data`.
+
 Par exemple, avec `Nx = 13` et 4 rangs, les rangs 0 à 3 possèdent
 respectivement 4, 3, 3 et 3 lignes :
 
@@ -90,7 +92,7 @@ h5dump methode2.h5
 Complétez la section `Méthode 1` de `main.py`.
 
 1. Chaque rang écrit sa bande dans **son propre fichier**
-   `methode1_rang_<rang>.h5`, dans un dataset `champ`.
+   `methode1_rang_<rang>.h5`, dans un dataset `data`.
 
 2. Pour que l'on puisse reconstruire le tableau global, ajoutez au dataset
    les attributs :
@@ -115,7 +117,7 @@ Complétez la section `Méthode 2` de `main.py`.
    global en les mettant bout à bout selon x avec `np.concatenate`.
 
 2. Le rang 0, et lui seul, écrit le tableau global dans `methode2.h5`,
-   dans un dataset `champ` avec l'attribut `number_of_ranks`.
+   dans un dataset `data` avec l'attribut `number_of_ranks`.
 
 3. Exécutez et vérifiez :
 
@@ -135,7 +137,7 @@ Complétez la section `Méthode 3` de `main.py`.
    h5py.File("methode3.h5", "w", driver="mpio", comm=comm)
    ```
 
-2. Tous les rangs créent le dataset `champ` avec la taille **globale**
+2. Tous les rangs créent le dataset `data` avec la taille **globale**
    `(Nx, Ny)` et l'attribut `number_of_ranks`. Ces opérations sont
    collectives : tous les rangs doivent les appeler avec les mêmes
    arguments.
