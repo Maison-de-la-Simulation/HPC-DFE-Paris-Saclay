@@ -9,5 +9,13 @@
 # Chargement de l'environnement Python du cours (NumPy, mpi4py) :
 # à adapter à votre calculateur, par exemple : module load python openmpi
 
+# Un seul thread par processus MPI pour les bibliothèques utilisées par NumPy
+# (OpenMP, OpenBLAS, MKL, Accelerate) : sinon chaque rang peut lancer ses propres
+# threads et on se retrouve avec plus de threads que de coeurs.
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1
+
 mpirun -np 1 python3 main.py
 

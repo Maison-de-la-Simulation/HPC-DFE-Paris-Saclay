@@ -53,6 +53,18 @@ Attention : `A = A + T` crée un nouveau tableau, alors que `A += T` modifie dir
 mpirun -np N python main.py
 ```
 
+Certaines fonctions de NumPy (par exemple `np.dot` ou `np.linalg`) s'appuient sur des bibliothèques capables de lancer plusieurs *threads*.
+Pour que chaque processus MPI n'utilise qu'un seul coeur et que les mesures de temps soient fiables, exportez avant de lancer le code :
+
+```bash
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1  # macOS (Accelerate)
+```
+
+Ces variables sont déjà définies dans le script SLURM fourni.
+
 6. Avec 4 processus, choisissez un nombre important d'éléments pour faire durer l'exécution plusieurs secondes 
 et observer l'effet sur les tâches de votre système (via `top` ou `htop` par exemple)
 

@@ -82,6 +82,9 @@ nav:
       - 2. Scalabilité: performance/scalabilite.md
       - 3. Loi d'Amdahl: performance/amdahl.md
   - ParaView: paraview/index.md
+  - Outils:
+      - outils/index.md
+      - Arguments avec argparse: outils/argparse.md
 
 markdown_extensions:
   - abbr
