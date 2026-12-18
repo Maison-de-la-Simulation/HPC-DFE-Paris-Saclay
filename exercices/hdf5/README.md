@@ -20,6 +20,8 @@ contiguës, une par rang. Chaque rang remplit sa bande avec **son numéro de
 rang**. Quand `Nx` n'est pas divisible par le nombre de rangs, les premiers
 rangs reçoivent une ligne de plus.
 
+Dans le fichier `hdf5`, le dataset devra s'appeler `champ`.
+
 Par exemple, avec `Nx = 13` et 4 rangs, les rangs 0 à 3 possèdent
 respectivement 4, 3, 3 et 3 lignes :
 
