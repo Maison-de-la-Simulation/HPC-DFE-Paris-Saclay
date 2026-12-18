@@ -34,7 +34,7 @@ rank = comm.Get_rank()
 ndims = 2
 
 # On définit le nombre de processus par dimension
-dims = [4, 5]
+dims = [10, 5]
 
 # On définit si les dimensions sont périodiques ou non
 periods = [False, False]
@@ -48,23 +48,32 @@ cart_rank = cart_comm.Get_rank()
 # On récupère les coordonnées du rang dans le communicateur cartésien
 cart_coords = cart_comm.Get_coords(cart_rank)
 
-# On récupère le rang du processus voisin dans la dimension 0
-# avec un décalage de +1
-left_rank = cart_comm.Shift(0, 1)[0]
-right_rank = cart_comm.Shift(0, 1)[1]
-
 # On récupère le rang du processus voisin dans la dimension 1
 # avec un décalage de +1
-up_rank = cart_comm.Shift(1, 1)[0]
-down_rank = cart_comm.Shift(1, 1)[1]
+left_rank = cart_comm.Shift(1, 1)[0]
+right_rank = cart_comm.Shift(1, 1)[1]
+
+# Alternatives
+# left_rank, right_rank = cart_comm.Shift(0, 1)
+# right_rank, left_rank = cart_comm.Shift(0, -1)
+
+# On récupère le rang du processus voisin dans la dimension 0
+# avec un décalage de +1
+up_rank = cart_comm.Shift(0, 1)[0]
+down_rank = cart_comm.Shift(0, 1)[1]
 
 # Chaque rang affiche ses informations
 print("Je suis le rang {} dans le communicateur global et le rang {} dans le communicateur cartésien avec pour coordonnées {} et voisins : haut = {}, bas = {}, gauche = {}, droite = {}.".format(rank, cart_rank, cart_coords, up_rank, down_rank, left_rank, right_rank))
 
 # Le rang 0 print la matrice des rangs en utilisant les coordonnées des rangs
 
+cart_comm.barrier()
+time.sleep(1)
+
 # On récupère le rang 0 dans le communicateur cartésien
 if cart_rank == 0:
+
+    print("")
 
     # On crée une matrice de taille dims
     ranks_matrix = np.zeros(dims, dtype=np.int32)

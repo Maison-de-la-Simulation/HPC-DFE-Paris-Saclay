@@ -132,6 +132,34 @@ cart_coords = cart_comm.Get_coords(cart_rank)
 left_rank, right_rank = cart_comm.Shift(0, 1)
 ```
 
+!!! warning "Plus de processus que de cœurs : `--oversubscribe`"
+
+    Le nombre de processus lancés doit correspondre aux dimensions de la
+    topologie : 4 × 5 × 2 = 40 processus ici, 4 × 5 = 20 dans
+    l'exercice ci-dessous. C'est souvent plus que le nombre de cœurs
+    physiques de votre ordinateur, et Open MPI refuse alors de lancer le
+    programme :
+
+    ```console
+    $ mpirun -np 20 python main.py
+    There are not enough slots available in the system to satisfy the 20
+    slots that were requested by the application:
+    ```
+
+    Comme vu dans la
+    [description de l'approche](approche.md#la-commande-mpirun), ajoutez
+    l'option `--oversubscribe` pour autoriser plusieurs processus à se
+    partager un même cœur :
+
+    ```bash
+    mpirun --oversubscribe -np 20 python main.py
+    ```
+
+    Le programme fonctionne normalement, mais les processus se partagent
+    les cœurs : les temps de calcul mesurés ne sont alors **pas
+    représentatifs**. Pour mesurer la performance, restez en dessous du
+    nombre de cœurs physiques ou utilisez un nœud de calcul.
+
 !!! example "Exercice 9 — Topologie cartésienne"
 
     Mettre en place une topologie cartésienne 2D.

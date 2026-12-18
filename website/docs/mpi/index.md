@@ -117,7 +117,7 @@ et un dossier `correction`.
 
 ## Pour aller plus loin
 
-- [Cours MPI de l'IDRIS](http://www.idris.fr/formations/mpi/) : selon
+- [Cours MPI de l'IDRIS](http://www.idris.fr/docs/formations/hpc/formation-mpi?tab=support+de+cours) : selon
   moi le cours le plus complet sur MPI, en français et en anglais.
 - Les implémentations de MPI fournissent une documentation en ligne
   complète : [Open MPI](https://www.open-mpi.org/),

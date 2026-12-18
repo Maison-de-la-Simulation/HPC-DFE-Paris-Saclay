@@ -82,17 +82,17 @@ local_integration = 0
 #start = MPI.Wtime()
 
 # Normal loop
-#for i in range(discretization_per_rank):
-#    x = min + (i+0.5)*delta
-#    local_integration += np.sin(x)*delta
+for i in range(discretization_per_rank):
+   x = min + (i+0.5)*delta
+   local_integration += np.sin(x)*delta
 
 #end_loop = MPI.Wtime() - start
 
 start = MPI.Wtime()
 
 # use numpy
-x = np.arange(min+0.5*delta, max, delta)
-local_integration = np.sum(np.sin(x)*delta)
+# x = np.arange(min+0.5*delta, max, delta)
+# local_integration = np.sum(np.sin(x)*delta)
 
 end_numpy = MPI.Wtime() - start
 
@@ -107,12 +107,22 @@ integration = comm.reduce(local_integration, op=MPI.SUM, root=0)
 
 end = MPI.Wtime()
 
+reduction_time = end-start
+
+min_reduction_time = comm.reduce(reduction_time, op=MPI.MIN, root=0)
+max_reduction_time = comm.reduce(reduction_time, op=MPI.MAX, root=0)
+sum_reduction_time = comm.reduce(reduction_time, op=MPI.SUM, root=0)
+
+if rank == 0:
+    sum_reduction_time = sum_reduction_time / number_of_ranks
+
 # Affichage du résultat depuis le rang 0
 
 if rank == 0:
 
     print()
     print(" Le rang {} a pour résultat final {} réalisé en {} secondes".format(rank,integration, end-start))
+    print(" Min: {}, Max: {}, average: {}".format(min_reduction_time, max_reduction_time, sum_reduction_time))
 
 # On finalise MPI
 MPI.Finalize()

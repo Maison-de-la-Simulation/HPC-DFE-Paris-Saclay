@@ -176,10 +176,9 @@ donnée différente**.
 
 === "Découper un tableau NumPy"
 
-    Pour un tableau NumPy, on utilise la version à majuscule `Scatter`.
-    Le tableau complet, sur `root`, est découpé en **morceaux de même
-    taille**, dans l'ordre des rangs. Chaque rang doit avoir préparé un
-    tableau pour recevoir son morceau.
+    Sur `root`, on découpe d'abord le tableau complet en une liste de
+    morceaux, un par rang, avec `np.split`. `scatter` envoie ensuite le
+    morceau `i` au rang `i`.
 
     ```python
     import numpy as np
@@ -187,14 +186,14 @@ donnée différente**.
     size = comm.Get_size()
 
     n_local = 3
-    local = np.empty(n_local, dtype=np.float64)   # sur tous les rangs
 
     if rank == 0:
         full = np.arange(n_local * size, dtype=np.float64)
+        morceaux = np.split(full, size)   # liste de 4 tableaux de 3 valeurs
     else:
-        full = None
+        morceaux = None
 
-    comm.Scatter(full, local, root=0)
+    local = comm.scatter(morceaux, root=0)
     print(f"Rang {rank} : {local}")
     ```
 
@@ -232,9 +231,29 @@ donnée différente**.
     `scatter` envoie ensuite le morceau `i` au rang `i` : les rangs 0, 1,
     2 et 3 reçoivent `[0, 4, 8]`, `[1, 5, 9]`, `[2, 6]` et `[3, 7]` dans
     `mes_valeurs`.
-    Pour des tableaux NumPy de tailles différentes, il faut utiliser
-    `Scatterv`, l'équivalent de
-    [`Gatherv`](collectives-avancees.md#collecte-de-tailles-variables-gatherv).
+
+    Pour un tableau NumPy, `np.array_split` fait ce découpage en morceaux
+    de tailles différentes, contigus cette fois :
+
+    ```python
+    import numpy as np
+
+    size = comm.Get_size()
+
+    if rank == 0:
+        full = np.arange(10, dtype=np.float64)
+        morceaux = np.array_split(full, size)
+        # morceaux = [array([0., 1., 2.]), array([3., 4., 5.]),
+        #             array([6., 7.]), array([8., 9.])]
+    else:
+        morceaux = None
+
+    local = comm.scatter(morceaux, root=0)
+    ```
+
+    Contrairement à `np.split`, `np.array_split` accepte une taille qui
+    n'est pas un multiple du nombre de rangs : les premiers morceaux ont
+    une valeur de plus.
 
 !!! warning "Une erreur fréquente"
 
@@ -254,24 +273,10 @@ unique**, qui les rassemble dans l'ordre des rangs.
 
 `gather` est appelée par tous les processus en même temps :
 
-=== "Objets Python"
-
-    ```python
-    # Sur le rang 0 : liste des valeurs de tous les rangs ; ailleurs : None
-    values = comm.gather(local_value, root=0)
-    ```
-
-=== "Tableaux NumPy"
-
-    ```python
-    comm.Gather(send_buffer, recv_buffer, root=0)
-    ```
-
-    | Paramètre | Rôle |
-    |---|---|
-    | `send_buffer` | Valeur ou ensemble de valeurs envoyé par chaque processus |
-    | `recv_buffer` | Tableau réunissant les valeurs reçues (utilisé sur `root` seulement) |
-    | `root` | Processus qui reçoit les données et reconstruit le tableau final |
+```python
+# Sur le rang 0 : liste des valeurs de tous les rangs ; ailleurs : None
+values = comm.gather(local_value, root=0)
+```
 
 `gather` est l'opération inverse de `scatter` : chaque rang envoie **une**
 donnée, et `root` reçoit la liste de toutes les données, rangées dans
@@ -319,31 +324,27 @@ l'ordre des rangs (la donnée du rang `i` est à l'indice `i`).
 
 === "Reconstruire un tableau NumPy"
 
-    Pour des tableaux NumPy, on utilise la version à majuscule `Gather`.
-    Chaque rang envoie un morceau de **même taille**, et `root` doit
-    avoir préparé un tableau assez grand pour tous les recevoir.
+    Chaque rang envoie son morceau de tableau. Le rang 0 reçoit la liste
+    des morceaux, qu'il recolle avec `np.concatenate`.
 
     ```python
     import numpy as np
-
-    size = comm.Get_size()
 
     n_local = 3
     local = np.full(n_local, float(rank))
     # rang 0 : [0. 0. 0.], rang 1 : [1. 1. 1.], ...
 
-    if rank == 0:
-        full = np.empty(n_local * size, dtype=np.float64)   # 12 valeurs
-    else:
-        full = None
+    parts = comm.gather(local, root=0)
+    # sur le rang 0 : liste de 4 tableaux ; ailleurs : None
 
-    comm.Gather(local, full, root=0)
+    if rank == 0:
+        full = np.concatenate(parts)
     ```
 
     Avec 4 processus, sur le rang 0, `full` vaut
     `[0. 0. 0. 1. 1. 1. 2. 2. 2. 3. 3. 3.]` : les morceaux sont placés
     les uns à la suite des autres, dans l'ordre des rangs. C'est
-    l'opération inverse de l'exemple `Scatter`.
+    l'opération inverse du découpage d'un tableau avec `scatter`.
 
 !!! warning "Une erreur fréquente"
 
@@ -367,22 +368,10 @@ n'y a pas de `root`.
 
 --8<-- "mpi/allgather.svg"
 
-=== "Objets Python"
-
-    ```python
-    # Sur chaque rang : liste des valeurs de tous les rangs
-    values = comm.allgather(local_value)
-    ```
-
-=== "Tableaux NumPy"
-
-    ```python
-    comm.Allgather(send_buffer, recv_buffer)
-    ```
-
-    Le tableau `recv_buffer` doit exister **sur tous les rangs**, avec une
-    taille égale au nombre de rangs multiplié par la taille de
-    `send_buffer`.
+```python
+# Sur chaque rang : liste des valeurs de tous les rangs
+values = comm.allgather(local_value)
+```
 
 `allgather` revient à faire un `gather` suivi d'un `bcast` du résultat,
 mais en un seul appel, que MPI peut optimiser.
@@ -423,13 +412,14 @@ mais en un seul appel, que MPI peut optimiser.
     ```python
     import numpy as np
 
-    size = comm.Get_size()
-
     local = np.array([float(rank), float(10 * rank)])
     # rang 0 : [0. 0.], rang 1 : [1. 10.], rang 2 : [2. 20.], ...
 
-    full = np.empty(2 * size, dtype=np.float64)   # sur tous les rangs
-    comm.Allgather(local, full)
+    parts = comm.allgather(local)
+    # liste de tableaux, sur tous les rangs :
+    # [array([0., 0.]), array([1., 10.]), array([2., 20.]), array([3., 30.])]
+
+    full = np.concatenate(parts)
     ```
 
     Avec 4 processus, sur **chaque** rang, `full` vaut

@@ -45,10 +45,13 @@ tab[:] = rank
 # en suivant l'ordre des rangs
 
 # Allocation d'un tableau global sur le rang 0 du nom de global_tab
-???
+if rank==0:
+    global_tab = np.zeros(size * number_of_ranks, dtype=np.float64)
+else:
+    global_tab = None
 
 # On récupère les tableaux locaux sur le rang 0
-???
+global_tab = comm.gather(tab, root=0)
 
 # On affiche le tableau global sur le rang 0
 if rank == 0:

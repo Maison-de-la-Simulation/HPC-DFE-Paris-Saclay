@@ -94,6 +94,15 @@ par échange de messages avec MPI.
 
     [:octicons-arrow-right-24: Lire le chapitre](paraview/index.md)
 
+-   :material-tools:{ .lg .middle } __Outils__
+
+    ---
+
+    Petits cours sur des outils utiles au quotidien : arguments en ligne
+    de commande avec argparse.
+
+    [:octicons-arrow-right-24: Lire](outils/index.md)
+
 -   :material-flask:{ .lg .middle } __VIII. Travaux pratiques__
 
     ---

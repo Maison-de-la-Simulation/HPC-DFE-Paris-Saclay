@@ -48,12 +48,12 @@ periods = [False, False]
 # On récupère les coordonnées du rang dans le communicateur cartésien
 ???
 
-# On récupère le rang du processus voisin dans la dimension 0
+# On récupère le rang du processus voisin dans la dimension 1
 # avec un décalage de +1
 left_rank = ???
 right_rank = ???
 
-# On récupère le rang du processus voisin dans la dimension 1
+# On récupère le rang du processus voisin dans la dimension 0
 # avec un décalage de +1
 up_rank = ???
 down_rank = ???
